@@ -168,6 +168,40 @@
   .pill .ar svg{width:17px;height:17px}
   .pill.solid .ar{background:rgba(0,0,0,.14)}
   @media (prefers-reduced-motion:reduce){.ar svg{transition:none}}
+
+  /* how we work (contact): plan it, build it, run it */
+  .flow{margin-top:clamp(80px,13vh,160px);padding-top:clamp(28px,4vh,44px);border-top:1px solid var(--line)}
+  .flow .kick2{display:block}
+  .flow .flow-g{margin-top:clamp(14px,2vh,22px)}
+  .flow-g{margin-top:clamp(16px,2.4vh,24px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .way{border-radius:22px;background:#F4F4F2;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;min-height:clamp(290px,25vw,370px);scroll-margin-top:96px;transition:box-shadow .3s}
+  .way:target{box-shadow:0 0 0 2px var(--blue)}
+  .way .tag{color:var(--blue)}
+  .way h3{margin:0;font-weight:700;font-size:clamp(54px,8.4vw,136px);letter-spacing:-.06em;line-height:.92}
+  .way.build h3{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(46px,7.1vw,114px);letter-spacing:-.06em;line-height:1.1}
+  .way .sub{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.35}
+  .way ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .way li{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid rgba(17,17,17,.16)}
+  .way .pill{margin-top:auto;align-self:flex-start}
+  .way.run{background:var(--ink);color:#fff}
+  .way.run .tag{color:rgba(255,255,255,.62)}
+  .way.run li{border-color:rgba(255,255,255,.22)}
+  .way.run .pill.solid{background:#fff;border-color:#fff;color:var(--ink)}
+  .way.run .pill.solid:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+  .way.run:target{box-shadow:0 0 0 2px var(--blue),0 0 0 4px #fff}
+  .way.plan{grid-column:1 / -1;min-height:0;background:var(--blue);color:#fff}
+  .way.plan .tag{color:rgba(255,255,255,.75)}
+  .way.plan .pr{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px;flex-wrap:wrap}
+  .way.plan h3{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.035em;line-height:1;padding-bottom:.04em}
+  .way.plan .pr-r{display:flex;flex-direction:column;gap:14px;max-width:460px;padding-bottom:6px}
+  .way.plan li{border-color:rgba(255,255,255,.4)}
+  .way.plan .pill{margin-top:4px}
+  .way.plan .pill.solid{background:#fff;border-color:#fff;color:var(--ink)}
+  .way.plan .pill.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .way.plan:target{box-shadow:0 0 0 2px var(--ink)}
+  .flow-n{margin:18px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+  .flow-n b{color:var(--ink);font-weight:700}
+  @media (max-width:800px){.flow-g{grid-template-columns:1fr}.way{min-height:0}.way .pill{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -191,6 +225,7 @@
     <a class="pill solid cta mail" href="#" data-u="hello" data-d="netideas.studio"><span data-l="tr">E-posta yaz</span><span data-l="en">Write an email</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
     <button class="pill cta copy mono" id="copy" type="button"><span class="n"><span data-l="tr">Adresi kopyala</span><span data-l="en">Copy address</span></span><span class="y"><span data-l="tr">Kopyalandı ✓</span><span data-l="en">Copied ✓</span></span><span class="ar cp" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span></button>
   </div>
+  <section class="flow rv" style="--i:4" aria-label="How we work"><span class="mono kick2"><span data-l="tr">Nasıl çalışırız_</span><span data-l="en">How we work_</span></span><div class="flow-g"><article class="way plan" id="analiz"><span class="mono tag"><span data-l="tr">ön analiz_</span><span data-l="en">first look_</span></span><div class="pr"><h3><span data-l="tr">Planlarız,</span><span data-l="en">We plan it,</span></h3><div class="pr-r"><p class="sub"><span data-l="tr">Her iş ücretsiz bir ön analizle başlar.</span><span data-l="en">Every job starts with a free first look.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-s-tr="Ön analiz" data-s-en="Free first look"><span data-l="tr">Ön analiz isteyin</span><span data-l="en">Ask for a first look</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></div></div></article><article class="way build" id="proje"><span class="mono tag"><span data-l="tr">proje_</span><span data-l="en">project_</span></span><h3><span data-l="tr">yaparız,</span><span data-l="en">build it,</span></h3><p class="sub"><span data-l="tr">Kimlik, site, GEO kurulumu. Bir kez, baştan sona.</span><span data-l="en">Identity, website, GEO setup. Once, start to finish.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-s-tr="Proje hakkında" data-s-en="About a project"><span data-l="tr">Proje için yazın</span><span data-l="en">Start a project</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article><article class="way run" id="aylik"><span class="mono tag"><span data-l="tr">aylık_</span><span data-l="en">monthly_</span></span><h3><span data-l="tr">yönetiriz.</span><span data-l="en">run it.</span></h3><p class="sub"><span data-l="tr">Sosyal medya, SEO, reklam. Her ay, sürekli.</span><span data-l="en">Social, SEO, ads. Every month, ongoing.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-s-tr="Aylık iş hakkında" data-s-en="About monthly work"><span data-l="tr">Aylık iş için yazın</span><span data-l="en">Start monthly work</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article></div><p class="flow-n"><b><span data-l="tr">Emin değil misiniz?</span><span data-l="en">Not sure?</span></b> <span data-l="tr">İlk görüşmede birlikte seçeriz.</span><span data-l="en">We’ll choose together on the first call.</span></p></section>
 </main>
 <footer>
   <a class="mono mail" id="mailtext" href="#" data-u="hello" data-d="netideas.studio">hello [at] netideas.studio</a>
@@ -223,5 +258,6 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
 })();
 </script>
+<script>document.querySelectorAll('.pick').forEach(function(a){function h(){var en=document.documentElement.classList.contains('en');return 'mailto:'+a.dataset.u+'@'+a.dataset.d+'?subject='+encodeURIComponent(a.getAttribute(en?'data-s-en':'data-s-tr'))}a.href=h();a.addEventListener('click',function(){a.href=h()})})</script>
 </body>
 </html>
