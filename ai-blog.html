@@ -163,6 +163,56 @@
   .pill .ar svg{width:17px;height:17px}
   .pill.solid .ar{background:rgba(0,0,0,.14)}
   @media (prefers-reduced-motion:reduce){.ar svg{transition:none}}
+
+  /* long-form: blog posts and guides */
+  .post .crumb a{display:inline-flex;align-items:center;color:var(--muted)}
+  .post .crumb a:hover{color:var(--ink)}
+  .post h1{font-size:clamp(44px,7.4vw,118px);line-height:.98;max-width:13ch}
+  .post .meta{margin-top:clamp(18px,2.6vh,28px);display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted)}
+  .post .meta b{color:var(--blue);font-weight:500}
+  .cover{margin:clamp(32px,5vh,60px) 0 0;border-radius:18px;overflow:hidden;background:#F4F4F2;aspect-ratio:16 / 10;max-width:1100px}
+  .cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .body{max-width:700px;margin-top:clamp(40px,6vh,72px);font-size:clamp(18px,1.3vw,20px);line-height:1.62}
+  .body p{margin:0 0 1.05em}
+  .body .lead{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(24px,2.3vw,32px);line-height:1.28;letter-spacing:-.015em;margin-bottom:1.1em}
+  .body h2{margin:2.1em 0 .5em;font-weight:700;font-size:clamp(26px,2.5vw,36px);letter-spacing:-.035em;line-height:1.08}
+  .body h2 .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:.45em;letter-spacing:0;color:var(--blue);margin-right:.7em;vertical-align:.32em}
+  .body blockquote{margin:1.8em 0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.14;letter-spacing:-.02em}
+  .body blockquote::before{content:"";display:block;width:56px;height:5px;background:var(--blue);margin-bottom:20px}
+  .body a{color:var(--blue);text-underline-offset:3px}
+  .body code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84em;background:#F4F4F2;padding:.1em .4em;border-radius:6px}
+  .rules{list-style:none;padding:0;margin:1.2em 0 0;counter-reset:r}
+  .rules li{counter-increment:r;padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px}
+  .rules li::before{content:"0" counter(r);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8em;color:var(--blue);padding-top:.25em}
+  .rules b{display:block;font-size:1.15em;letter-spacing:-.02em}
+  .plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);max-width:1100px;margin-top:clamp(28px,4vh,44px)}
+  .plat{background:#F4F4F2;border-radius:18px;padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:14px;min-width:0}
+  .plat .no{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--muted)}
+  .plat .no b{color:var(--blue);font-weight:500}
+  .plat h3{margin:0;font-weight:700;font-size:clamp(30px,3vw,44px);letter-spacing:-.045em;line-height:1}
+  .plat .k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--blue);letter-spacing:.02em;display:block;margin-bottom:4px}
+  .plat p{margin:0;font-size:17px;line-height:1.5}
+  .plat ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.45}
+  .plat li{padding:7px 0 7px 1.1em;position:relative;border-top:1px solid rgba(17,17,17,.08)}
+  .plat li::before{content:"_";position:absolute;left:0;color:var(--blue)}
+  .plat .skip{color:var(--muted);font-size:15px}
+  .plat .skip s{text-decoration-thickness:1.5px}
+  .plat.own{background:var(--ink);color:#fff}
+  .plat.own .no,.plat.own .skip{color:rgba(255,255,255,.62)}
+  .plat.own li{border-color:rgba(255,255,255,.14)}
+  .plat.own a{color:#fff}
+  .end{max-width:700px;margin-top:clamp(40px,6vh,64px);padding-top:26px;border-top:1px solid var(--line);font-size:clamp(18px,1.3vw,20px);line-height:1.6}
+  .end .pill{margin-top:18px}
+  @media (max-width:760px){.plats{grid-template-columns:1fr}}
+  /* blog and resources cards that now hold content */
+  a.card,a.feat{text-decoration:none;color:inherit}
+  .slot>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  a.card:hover .slot>img,a.feat:hover .slot>img{transform:scale(1.025)}
+  .card .ck{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--blue)}
+  .card .ct{font-weight:700;font-size:clamp(22px,1.9vw,28px);letter-spacing:-.035em;line-height:1.08}
+  .card .cd{color:var(--muted);font-size:16px;line-height:1.45}
+  .feat .ft{font-weight:700;font-size:clamp(34px,4vw,64px);letter-spacing:-.05em;line-height:1}
+  .feat .fd{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(20px,1.8vw,26px);line-height:1.25;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -182,8 +232,8 @@
   <h1 class="rv" style="--i:1">AI Blog</h1>
   <p class="line rv" style="--i:2"><span data-l="tr">Yapay zekâ çağında arama, marka ve yaratıcılık.</span><span data-l="en">Search, brands and creativity in the age of AI.</span></p>
 <ul class="chips rv" style="--i:3" aria-label="Filter"><li><button type="button" class="mono" class="on" aria-pressed="true"><span data-l="tr">Tümü</span><span data-l="en">All</span></button></li><li><button type="button" class="mono" aria-pressed="false">GEO</button></li><li><button type="button" class="mono" aria-pressed="false"><span data-l="tr">AI arama</span><span data-l="en">AI search</span></button></li><li><button type="button" class="mono" aria-pressed="false"><span data-l="tr">Ajanlar</span><span data-l="en">Agents</span></button></li><li><button type="button" class="mono" aria-pressed="false"><span data-l="tr">Yaratıcı AI</span><span data-l="en">Creative AI</span></button></li><li><button type="button" class="mono" aria-pressed="false"><span data-l="tr">Araçlar</span><span data-l="en">Tools</span></button></li></ul>
-  <article class="feat rv" style="--i:4" aria-label="Featured"><div class="slot"><span class="tag mono"><b>_</b>featured</span></div><div class="txt"><span class="mono"><span data-l="tr">öne çıkan_</span><span data-l="en">featured_</span></span><span class="bar"></span><span class="bar"></span><span class="bar s"></span></div></article>
-  <section class="sec rv" style="--i:5" aria-label="Posts"><div class="sec-h"><h2><span data-l="tr">Yazılar</span><span data-l="en">Posts</span></h2><span class="mono soon"><span data-l="tr">yakında_</span><span data-l="en">soon_</span></span></div><div class="grid cards"><article class="card"><div class="slot"><span class="tag mono"><b>_</b>01</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>02</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>03</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>04</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>05</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>06</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article></div></section>
+  <a class="feat rv" style="--i:4" href="how-to-have-better-geo" aria-label="Featured: How to have better GEO"><div class="slot"><img src="posts/geo-cover.jpg" alt="GEO in chrome"><span class="tag mono"><b>_</b>featured</span></div><div class="txt"><span class="mono"><span><span data-l="tr">öne çıkan_ · GEO</span><span data-l="en">featured_ · GEO</span></span></span><span class="ft"><span><span data-l="tr">GEO’nu nasıl iyileştirirsin</span><span data-l="en">How to have better GEO</span></span></span><span class="fd"><span><span data-l="tr">Reklam değil, cevap ol.</span><span data-l="en">Be the answer, not the ad.</span></span></span><span class="mono" style="color:var(--muted)"><span><span data-l="tr">4 dk okuma</span><span data-l="en">4 min read</span></span></span></div></a>
+  <section class="sec rv" style="--i:5" aria-label="Posts"><div class="sec-h"><h2><span data-l="tr">Yazılar</span><span data-l="en">Posts</span></h2><span class="mono">(01)</span></div><div class="grid cards"><a class="card" href="how-to-have-better-geo"><div class="slot"><img src="posts/geo-cover.jpg" alt="GEO in chrome" loading="lazy"><span class="tag mono"><b>_</b>01</span></div><span class="ck"><b>_</b>GEO</span><span class="ct"><span><span data-l="tr">GEO’nu nasıl iyileştirirsin</span><span data-l="en">How to have better GEO</span></span></span><span class="cd"><span><span data-l="tr">Reklam değil, cevap ol. Altı adım.</span><span data-l="en">Be the answer, not the ad. Six steps.</span></span></span></a><article class="card"><div class="slot"><span class="tag mono"><b>_</b>02</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>03</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>04</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>05</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article><article class="card"><div class="slot"><span class="tag mono"><b>_</b>06</span></div><span class="bar s"></span><span class="bar t"></span><span class="bar"></span></article></div></section>
 </main>
 <footer>
   <a class="mono mail" id="mailtext" href="#" data-u="hello" data-d="netideas.studio">hello [at] netideas.studio</a>
