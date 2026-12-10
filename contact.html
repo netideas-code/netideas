@@ -214,6 +214,54 @@
   .mx .y{display:none}
   .mx .c.ok .n{display:none}
   .mx .c.ok .y{display:inline}
+
+  /* request form: one question, guesses as you type (typos too) */
+  .ask{margin-top:clamp(30px,4.6vh,48px)}
+  .askf{position:relative;border-radius:22px;background:#F4F4F2;padding:clamp(24px,3.2vw,48px)}
+  .ask .kick2{display:block}
+  .ask-q{display:block;margin:clamp(14px,2.2vh,22px) 0 0;font-weight:700;font-size:clamp(30px,4vw,62px);letter-spacing:-.05em;line-height:1.12}
+  .ask-q>span{display:block}
+  .ask-need{display:block;width:100%;margin:.08em 0 0;padding:0 2px .1em;font:inherit;letter-spacing:inherit;line-height:1.14;color:var(--blue);background:transparent;border:0;border-bottom:2px solid rgba(17,17,17,.2);border-radius:0;outline:none;resize:none;overflow:hidden;min-height:1.3em;transition:border-color .2s}
+  .ask-need::placeholder{color:rgba(17,17,17,.24)}
+  .ask-need:focus,.ask-need:not(:placeholder-shown){border-color:var(--blue)}
+  .ask-fix{margin:10px 0 0;min-height:18px;color:var(--muted);font-size:13px}
+  .ask-fix s{color:rgba(17,17,17,.4)}
+  .ask-fix b{color:var(--blue);font-weight:500}
+  .svc{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .svc button{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:.02em;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+  .svc button::before{content:"+ ";color:var(--muted)}
+  .svc button:hover{border-color:var(--ink)}
+  .svc button.on{background:var(--blue);border-color:var(--blue);color:#fff;animation:lit .45s cubic-bezier(.2,.7,.2,1)}
+  .svc button.on::before{content:"✓ ";color:#fff}
+  @keyframes lit{40%{transform:scale(1.07)}}
+  .ask-guess{margin:18px 0 0;font-size:clamp(18px,1.6vw,22px);color:var(--muted);min-height:1.5em}
+  .ask-guess b{color:var(--ink);font-weight:700}
+  .ask-2{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+  .ask-2>div{overflow:hidden}
+  .askf.open .ask-2{grid-template-rows:1fr;opacity:1}
+  .ask-2 .row{margin-top:clamp(22px,3.4vh,34px);padding-top:clamp(18px,2.8vh,28px);border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+  .ask-mail{margin:0;font-weight:700;font-size:clamp(24px,2.8vw,42px);letter-spacing:-.045em;line-height:1.3;position:relative}
+  .ask-mail input{font:inherit;letter-spacing:inherit;color:var(--blue);background:transparent;border:0;border-bottom:2px solid rgba(17,17,17,.2);border-radius:0;outline:none;padding:0 2px;margin:0 0 0 .14em;min-width:4ch;max-width:100%;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+  .ask-mail input::placeholder{color:rgba(17,17,17,.24)}
+  .ask-mail input:focus,.ask-mail input:not(:placeholder-shown){border-color:var(--blue)}
+  .ask .err{border-color:#D92D20!important}
+  .ask-m{position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none}
+  .ask-sug{display:block;margin-top:8px;min-height:18px;font-size:13px;color:var(--muted)}
+  .ask-sug button{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .askf button.busy{opacity:.55;cursor:wait}
+  .ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .ask-ok{display:none}
+  .askf.done .ask-in{display:none}
+  .askf.done .ask-ok{display:block;animation:lit .5s cubic-bezier(.2,.7,.2,1) both}
+  .ask-ok h3{margin:14px 0 0;font-weight:700;font-size:clamp(46px,6.4vw,104px);letter-spacing:-.055em;line-height:.95}
+  .ask-ok h3 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.03em;color:var(--blue)}
+  .ask-ok p{margin:16px 0 22px;font-size:clamp(18px,1.6vw,22px);color:var(--muted)}
+  .ask-ok p b{color:var(--ink)}
+  .way.hint{box-shadow:0 0 0 3px var(--blue)}
+  .way.plan.hint{box-shadow:0 0 0 3px var(--ink)}
+  .way.run.hint{box-shadow:0 0 0 3px var(--blue),0 0 0 6px #fff}
+  @media (max-width:700px){.ask-2 .row .pill{width:100%;justify-content:space-between;padding-left:24px}}
+  @media (prefers-reduced-motion:reduce){.ask-2,.svc button{transition:none}.svc button.on{animation:none}}
 </style>
 </head>
 <body>
@@ -237,7 +285,8 @@
     <a data-k="genel" class="pill solid cta mail" href="#" data-u="hello" data-d="netideas.studio"><span data-l="tr">E-posta yaz</span><span data-l="en">Write an email</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
     <button class="pill cta copy mono" id="copy" type="button"><span class="n"><span data-l="tr">Adresi kopyala</span><span data-l="en">Copy address</span></span><span class="y"><span data-l="tr">Kopyalandı ✓</span><span data-l="en">Copied ✓</span></span><span class="ar cp" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span></button>
   </div>
-  <section class="flow rv" style="--i:4" aria-label="How we work"><span class="mono kick2"><span data-l="tr">Nasıl çalışırız_</span><span data-l="en">How we work_</span></span><div class="flow-g"><article class="way plan" id="analiz"><span class="mono tag"><span data-l="tr">ön analiz_</span><span data-l="en">first look_</span></span><div class="pr"><h3><span data-l="tr">Planlarız,</span><span data-l="en">We plan it,</span></h3><div class="pr-r"><p class="sub"><span data-l="tr">Her iş ücretsiz bir ön analizle başlar.</span><span data-l="en">Every job starts with a free first look.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="analiz"><span data-l="tr">Ön analiz isteyin</span><span data-l="en">Ask for a first look</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></div></div></article><article class="way build" id="proje"><span class="mono tag"><span data-l="tr">proje_</span><span data-l="en">project_</span></span><h3><span data-l="tr">yaparız,</span><span data-l="en">build it,</span></h3><p class="sub"><span data-l="tr">Kimlik, site, GEO kurulumu. Bir kez, baştan sona.</span><span data-l="en">Identity, website, GEO setup. Once, start to finish.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="proje"><span data-l="tr">Proje için yazın</span><span data-l="en">Start a project</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article><article class="way run" id="aylik"><span class="mono tag"><span data-l="tr">aylık_</span><span data-l="en">monthly_</span></span><h3><span data-l="tr">yönetiriz.</span><span data-l="en">run it.</span></h3><p class="sub"><span data-l="tr">Sosyal medya, SEO, reklam. Her ay, sürekli.</span><span data-l="en">Social, SEO, ads. Every month, ongoing.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="aylik"><span data-l="tr">Aylık iş için yazın</span><span data-l="en">Start monthly work</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article></div><p class="flow-n"><b><span data-l="tr">Emin değil misiniz?</span><span data-l="en">Not sure?</span></b> <span data-l="tr">İlk görüşmede birlikte seçeriz.</span><span data-l="en">We’ll choose together on the first call.</span></p></section>
+  <section class="ask rv" style="--i:4" aria-label="Write your request"><form class="askf" id="ask" novalidate><div class="ask-in"><span class="mono kick2"><span data-l="tr">ya da buraya yazın_</span><span data-l="en">or write here_</span></span><label class="ask-q"><span><span data-l="tr">İhtiyacımız:</span><span data-l="en">We need</span></span><textarea class="ask-need" name="need" rows="1" required spellcheck="false" autocomplete="off"></textarea></label><p class="ask-fix mono" id="gfix" aria-live="polite"></p><ul class="svc" id="gsvc" aria-label="Services"></ul><p class="ask-guess" id="gtext" aria-live="polite"></p><div class="ask-2"><div><div class="row"><p class="ask-mail"><span class="ask-m" aria-hidden="true"></span><span data-l="tr">Size</span><span data-l="en">We’ll write to you at</span><label><span class="sr"><span data-l="tr">E-posta</span><span data-l="en">Email</span></span><input name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false" placeholder="ad@firma.com" data-ph-tr="ad@firma.com" data-ph-en="you@company.com"></label><span data-l="tr"> adresinden yazalım.</span><span data-l="en">.</span><span class="ask-sug mono" id="gsug" aria-live="polite"></span></p><button class="pill solid cta" type="submit"><span data-l="tr">Gönder</span><span data-l="en">Send</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></button></div></div></div><input class="hp" type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true"></div><div class="ask-ok" aria-live="polite"><span class="mono kick2"><span data-l="tr">gönderildi_</span><span data-l="en">sent_</span></span><h3><em><span data-l="tr">Aldık,</span><span data-l="en">Got it,</span></em> <span data-l="tr">teşekkürler.</span><span data-l="en">thank you.</span></h3><p><span data-l="tr">En kısa sürede <b class=okmail></b> adresine yazıyoruz.</span><span data-l="en">We’ll write to <b class=okmail></b> soon.</span></p><button class="pill cta" type="button" id="again"><span data-l="tr">Yeni talep</span><span data-l="en">New request</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></button></div></form></section>
+  <section class="flow rv" style="--i:5" aria-label="How we work"><span class="mono kick2"><span data-l="tr">Nasıl çalışırız_</span><span data-l="en">How we work_</span></span><div class="flow-g"><article class="way plan" id="analiz"><span class="mono tag"><span data-l="tr">ön analiz_</span><span data-l="en">first look_</span></span><div class="pr"><h3><span data-l="tr">Planlarız,</span><span data-l="en">We plan it,</span></h3><div class="pr-r"><p class="sub"><span data-l="tr">Her iş ücretsiz bir ön analizle başlar.</span><span data-l="en">Every job starts with a free first look.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="analiz"><span data-l="tr">Ön analiz isteyin</span><span data-l="en">Ask for a first look</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></div></div></article><article class="way build" id="proje"><span class="mono tag"><span data-l="tr">proje_</span><span data-l="en">project_</span></span><h3><span data-l="tr">yaparız,</span><span data-l="en">build it,</span></h3><p class="sub"><span data-l="tr">Kimlik, site, GEO kurulumu. Bir kez, baştan sona.</span><span data-l="en">Identity, website, GEO setup. Once, start to finish.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="proje"><span data-l="tr">Proje için yazın</span><span data-l="en">Start a project</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article><article class="way run" id="aylik"><span class="mono tag"><span data-l="tr">aylık_</span><span data-l="en">monthly_</span></span><h3><span data-l="tr">yönetiriz.</span><span data-l="en">run it.</span></h3><p class="sub"><span data-l="tr">Sosyal medya, SEO, reklam. Her ay, sürekli.</span><span data-l="en">Social, SEO, ads. Every month, ongoing.</span></p><a class="pill solid cta pick" href="#" data-u="hello" data-d="netideas.studio" data-k="aylik"><span data-l="tr">Aylık iş için yazın</span><span data-l="en">Start monthly work</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article></div><p class="flow-n"><b><span data-l="tr">Emin değil misiniz?</span><span data-l="en">Not sure?</span></b> <span data-l="tr">İlk görüşmede birlikte seçeriz.</span><span data-l="en">We’ll choose together on the first call.</span></p></section>
 </main>
 <footer>
   <a class="mono mail" id="mailtext" href="#" data-u="hello" data-d="netideas.studio">hello [at] netideas.studio</a>
@@ -304,6 +353,106 @@ document.addEventListener('click',function(){close(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
 window.addEventListener('resize',function(){close(false)});
 var lb=document.getElementById('lang');if(lb)lb.addEventListener('click',function(){close(false)});
+})()</script>
+<script>(function(){
+var f=document.getElementById('ask');if(!f)return;var EP='https://script.google.com/macros/s/AKfycbye0Zpe5Z7f54lfUKxkFFnsA2PIFEA-GQOV9FIqgngpYXXlDANsNLnZMUmUfoxh_6Jwfw/exec';
+var root=document.documentElement,need=f.need,em=f.email,meas=f.querySelector('.ask-m'),ul=document.getElementById('gsvc'),gt=document.getElementById('gtext'),gf=document.getElementById('gfix'),gs=document.getElementById('gsug'),sh=document.getElementById('sheet');
+function L(){return root.classList.contains('en')?'en':'tr'}
+/* --- text helpers: Turkish-aware, accent-free, typo-tolerant --- */
+var FOLD={'ı':'i','ş':'s','ğ':'g','ü':'u','ö':'o','ç':'c','â':'a','î':'i','û':'u','̇':''};
+function fold(s){return s.toLocaleLowerCase('tr-TR').replace(/[ışğüöçâîû̇]/g,function(c){return FOLD[c]})}
+function toks(s){var o=s.split(/[^0-9A-Za-zÀ-ɏĞğİıŞşÇçÖöÜü]+/).filter(Boolean),t=o.map(function(w){return{o:w,f:fold(w)}});
+ for(var i=0;i+1<o.length;i++)t.push({o:o[i]+' '+o[i+1],f:fold(o[i]+o[i+1])});return t}
+function dist(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i]}for(j=0;j<=b.length;j++)d[0][j]=j;
+ for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+/* stem: plain = prefix or typo, ^ = prefix only, = = exact word */
+function hit(t,st){var m=st[0];if(m==='='){return t===st.slice(1)?0:-1}if(m==='^'){return t.indexOf(st.slice(1))===0?0:-1}
+ if(t.indexOf(st)===0)return 0;if(st.length<4||t[0]!==st[0])return -1;var tol=st.length>=7?2:1,best=9;
+ for(var L2=st.length-1;L2<=st.length+1;L2++){if(L2<1||L2>t.length)continue;best=Math.min(best,dist(t.slice(0,L2),st))}return best<=tol?best:-1}
+function scan(tk,stems,fixes,disp){var found=-1;tk.forEach(function(x,i){stems.forEach(function(st){var h=hit(x.f,st);if(h<0||(h>0&&(x.ex||STOP.indexOf(x.f)>=0)))return;if(found<0)found=i;
+ if(h>0&&fixes&&x.o.indexOf(' ')<0){var nice=(disp&&disp[st])||st;if(!fixes.some(function(z){return z[0]===x.o}))fixes.push([x.o,nice])}})});return found}
+var DISP={instagram:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube',google:'Google',chatgpt:'ChatGPT',website:'website',sitesi:'sitesi',reklam:'reklam',kampanya:'kampanya',sosyal:'sosyal',strateji:'strateji',kimlik:'kimlik',logo:'logo',ambalaj:'ambalaj',icerik:'içerik',musteri:'müşteri',satis:'satış',siralama:'sıralama',gorunur:'görünür',analiz:'analiz',aylik:'aylık',lansman:'lansman',performans:'performans',strategy:'strategy',campaign:'campaign',content:'content',monthly:'monthly',identity:'identity',design:'design',launch:'launch',packaging:'packaging',perplexity:'Perplexity',shopify:'Shopify',wordpress:'WordPress',squarespace:'Squarespace',webflow:'Webflow',eticaret:'e-ticaret',ecommerce:'e-commerce',tasarla:'tasarla',yapay:'yapay',degerlendir:'değerlendir',kontrol:'kontrol',retainer:'retainer'};
+var STOP=['icin','ile','bize','size','bizim','sizin','olarak','gibi','daha','istiyoruz','istiyorum','lazim','gerek','yardim','with','that','this','from','have','want','need','would','like','help','some','about','also','your','ours'];
+var S=[
+ {k:'web',c:{tr:'web sitesi',en:'website'},n:{tr:'web sitesi',en:'a website'},add:{tr:'yeni bir web sitesi',en:'a new website'},t:'p',st:['website','^web','sitesi','^site','landing','eticaret','ecommerce','shopify','squarespace','wordpress','webflow']},
+ {k:'identity',c:{tr:'logo & kimlik',en:'logo & identity'},n:{tr:'marka kimliği',en:'a brand identity'},add:{tr:'logo ve marka kimliği',en:'a logo and brand identity'},t:'p',st:['logo','kimlik','^kimlig','amblem','identity','rebrand','ambalaj','packaging','^marka']},
+ {k:'social',c:{tr:'sosyal medya',en:'social media'},n:{tr:'sosyal medya',en:'social media'},add:{tr:'sosyal medya yönetimi',en:'someone to run our social media'},t:'m',st:['instagram','^insta','tiktok','linkedin','sosyal','social','=reels','=reel','icerik','^icerig','content','youtube','=post','=posts','gonderi','paylasim']},
+ {k:'seo',c:{tr:'SEO & GEO',en:'SEO & GEO'},n:{tr:'SEO & GEO',en:'SEO & GEO'},add:{tr:'Google ve ChatGPT’de görünmek',en:'to show up on Google and ChatGPT'},t:'m',st:['=seo','=geo','google','arama','siralama','ranking','chatgpt','=gpt','yapay','=ai','gorunur','visibility','perplexity','gemini']},
+ {k:'ads',c:{tr:'reklam',en:'ads'},n:{tr:'reklam',en:'ads'},add:{tr:'reklam kampanyaları',en:'ad campaigns'},t:'m',st:['reklam','=ads','=meta','kampanya','campaign','performans','performance','=roas','sponsorlu']},
+ {k:'lead',c:{tr:'yeni müşteri',en:'new leads'},n:{tr:'yeni müşteri bulma',en:'new leads'},add:{tr:'yeni müşteri bulmak',en:'new leads'},t:'m',st:['=lead','=leads','musteri','potansiyel','satis','=sales','=b2b','randevu','prospect','outreach']},
+ {k:'strategy',c:{tr:'strateji',en:'strategy'},n:{tr:'strateji',en:'a strategy'},add:{tr:'marka stratejisi',en:'a brand strategy'},t:'p',st:['strateji','strategy','konumlandirma','positioning','lansman','launch','naming','isimlendirme']}];
+var TY={m:['aylik','^aylig','=run','^running','^surekli','^duzenli','^yonet','manage','monthly','ongoing','retainer','heray','everymonth'],
+ p:['^yeni','sifirdan','^kurul','^kurmak','^kuralim','tasarla','^yenile','=build','=new','redesign','create','design','lansman','launch'],
+ a:['analiz','^incele','audit','review','degerlendir','=neden','=why','^olcum','kontrol','=check','sorun','problem','^dustu']};
+/* chips */
+S.forEach(function(s){var li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.setAttribute('data-k',s.k);li.appendChild(bt);ul.appendChild(li);s.el=bt;
+ bt.addEventListener('click',function(){if(bt.classList.contains('on'))return;var a=s.add[L()],v=need.value.replace(/[\s,]+$/,'');need.value=v?v+', '+a:a.charAt(0).toUpperCase()+a.slice(1);
+  need.dispatchEvent(new Event('input'));need.focus();need.setSelectionRange(need.value.length,need.value.length)})});
+function labels(){S.forEach(function(s){s.el.textContent=s.c[L()]})}
+/* guess */
+var cur={svc:[],ty:[],fix:[]};
+var ALL=[];function guess(){var v=need.value,l=L(),tk=toks(v),fix=[],found=[];if(!ALL.length){S.forEach(function(s){ALL=ALL.concat(s.st)});ALL=ALL.concat(TY.m,TY.p,TY.a)}
+ tk.forEach(function(x){x.ex=ALL.some(function(st){return hit(x.f,st)===0})});
+ S.forEach(function(s){var i=scan(tk,s.st,fix,DISP);if(i>=0)found.push([i,s])});found.sort(function(a,b){return a[0]-b[0]});var hits=found.map(function(x){return x[1]});
+ var m=scan(tk,TY.m,fix,DISP)>=0,p=scan(tk,TY.p,fix,DISP)>=0,a=scan(tk,TY.a,fix,DISP)>=0,ty=[];
+ if(m)ty=p?['p','m']:['m'];else if(a&&!p)ty=['a'];else if(p)ty=['p'];
+ else if(hits.length){var hp=hits.some(function(s){return s.t==='p'}),hm=hits.some(function(s){return s.t==='m'});ty=hp&&hm?['p','m']:hp?['p']:['m']}
+ S.forEach(function(s){var on=hits.indexOf(s)>=0;if(on!==s.el.classList.contains('on'))s.el.classList.toggle('on',on);s.el.setAttribute('aria-pressed',on)});
+ gf.innerHTML=fix.length?(l==='tr'?'düzelttik_ ':'fixed_ ')+fix.slice(0,3).map(function(z){return '<s>'+esc(z[0])+'</s> → <b>'+esc(z[1])+'</b>'}).join(' · '):'';
+ var n=hits.slice(0,2).map(function(s){return s.n[l]}).join(l==='tr'?' ve ':' and '),tx;
+ if(!v.trim())tx=l==='tr'?'Yazın ya da seçin; ne istediğinizi tahmin ediyoruz.':'Type or tap; we’ll guess what you need.';
+ else if(!hits.length&&!ty.length)tx=l==='tr'?'Biraz daha anlatın, tahmin edelim.':'Tell us a bit more and we’ll guess.';
+ else{var r={tr:{'p':'<b>Proje</b> olarak yaparız.','m':'<b>Her ay</b> biz yönetiriz.','p,m':'Önce <b>proje</b>, sonra <b>aylık</b> yönetim.','a':'Önce <b>ücretsiz ön analizle</b> bakalım.'},
+  en:{'p':'We’d do it as a <b>project</b>.','m':'We’d <b>run it every month</b>.','p,m':'A <b>project</b> first, then <b>monthly</b> work.','a':'Let’s start with a <b>free first look</b>.'}}[l][ty.join()]||'';
+  tx=(n?(l==='tr'?'Sanki <b>'+n+'</b> istiyorsunuz. ':'Sounds like you need <b>'+n+'</b>. '):'')+r}
+ gt.innerHTML=tx;
+ document.querySelectorAll('.way').forEach(function(x){x.classList.remove('hint')});
+ ty.forEach(function(t){var el=document.getElementById({p:'proje',m:'aylik',a:'analiz'}[t]);if(el)el.classList.add('hint')});
+ cur={svc:hits.map(function(s){return s.c.en}),ty:ty.map(function(t){return{p:'project',m:'monthly',a:'first look'}[t]}),fix:fix.map(function(z){return z[0]+'→'+z[1]})};
+ if(v.trim().length>=3)f.classList.add('open');row()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* email: autosize, typo suggestion, site from domain */
+var DOM=['gmail.com','hotmail.com','outlook.com','yahoo.com','icloud.com','yandex.com','live.com','msn.com','hotmail.com.tr','windowslive.com','protonmail.com'],
+ FREE=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|yandex|proton|protonmail|aol|mail|gmx|windowslive)\./i,EM=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+function w(i){meas.textContent=i.value||i.placeholder;i.style.width=Math.ceil(meas.getBoundingClientRect().width+6)+'px'}
+function sug(){var v=em.value.trim(),at=v.lastIndexOf('@');gs.innerHTML='';if(at<1)return;var d=v.slice(at+1).toLowerCase(),fix=null;
+ if(!d)return;var t=d.replace(/\.(con|cmo|cm|ocm|vom|xom|comm)$/,'.com');if(t!==d&&DOM.indexOf(t)>=0)fix=t;
+ if(!fix&&DOM.indexOf(d)<0){var best=9;DOM.forEach(function(k){var x=dist(d,k);if(x<best){best=x;if(x<=2)fix=k}});if(best===0)fix=null}
+ if(!fix&&/\.(con|cmo|cm|ocm|vom|xom)$/.test(d))fix=d.replace(/\.[a-z]+$/,'.com');
+ if(fix&&fix!==d){var full=v.slice(0,at+1)+fix;gs.innerHTML=(L()==='tr'?'bunu mu demek istediniz? ':'did you mean ')+'<button type="button">'+esc(full)+'</button>';
+  gs.querySelector('button').onclick=function(){em.value=full;em.dispatchEvent(new Event('input'));em.focus()}}}
+function site(){if(gs.textContent)return '';var m=em.value.trim().match(/@([^\s@]+\.[a-z]{2,})$/i);return m&&!FREE.test(m[1])?m[1].toLowerCase():''}
+em.addEventListener('input',function(){w(em);em.classList.remove('err');sug();row()});
+function grow(){need.style.height='auto';need.style.height=need.scrollHeight+'px'}
+need.addEventListener('input',function(){need.classList.remove('err');grow();guess()});
+need.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(need.value.trim().length>=3){f.classList.add('open');setTimeout(function(){em.focus()},60)}}});
+/* sheet preview (mock only) */
+function row(){if(!sh)return;var d=new Date(),p=function(x){return(x<10?'0':'')+x},v={t:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),
+ email:em.value.trim(),site:site(),need:need.value,svc:cur.svc.join(', '),type:cur.ty.join(' → '),fix:cur.fix.join(', '),lang:L()};
+ sh.querySelectorAll('[data-c]').forEach(function(td){td.textContent=v[td.getAttribute('data-c')]})}
+/* typewriter examples in the empty field */
+var EX={tr:['yeni bir web sitesi','her ay Instagram ve reklam','logomuzu yenilemek','ChatGPT’de görünmek','yeni müşteri bulmak'],en:['a new website','someone to run our Instagram','a new logo','to show up in ChatGPT','new leads']},ei=0,ci=0,del=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(){var list=EX[L()],s=list[ei%list.length];if(still){need.placeholder=s+'_';return}
+ if(need.value){setTimeout(tick,500);return}
+ if(!del){ci++;if(ci>s.length){del=true;setTimeout(tick,1500);return}}else{ci--;if(ci<0){ci=0;del=false;ei++}}
+ need.placeholder=s.slice(0,ci)+'_';setTimeout(tick,del?26:58)}
+/* submit */
+f.addEventListener('submit',function(e){e.preventDefault();if(f.company_fax.value)return;
+ var okN=need.value.trim().length>=3,okE=EM.test(em.value.trim());need.classList.toggle('err',!okN);em.classList.toggle('err',!okE);
+ if(!okN){need.focus();return}if(!okE){f.classList.add('open');em.focus();return}
+ var btn=f.querySelector('button[type=submit]');if(btn.disabled)return;btn.disabled=true;btn.classList.add('busy');
+ var data={need:need.value.trim(),email:em.value.trim(),site:site(),svc:cur.svc.join(', '),type:cur.ty.join(' → '),fix:cur.fix.join(', '),lang:L(),page:location.pathname,company_fax:f.company_fax.value};
+ var ok=function(){f.querySelectorAll('.okmail').forEach(function(x){x.textContent=data.email});f.classList.add('done');btn.disabled=false;btn.classList.remove('busy')};
+ if(!EP){ok();return}
+ /* Google Apps Script web app: adds a row to "Net Ideas — Form talepleri" and emails aslanoral@gmail.com */
+ fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(ok,function(){btn.disabled=false;btn.classList.remove('busy');
+  gt.innerHTML=L()==='tr'?'Gönderilemedi. Lütfen <b>hello@netideas.studio</b> adresine yazın.':'Could not send. Please write to <b>hello@netideas.studio</b>.'})});
+document.getElementById('again').addEventListener('click',function(){f.reset();f.classList.remove('done','open');w(em);grow();guess();need.focus()});
+function lang(){labels();f.querySelectorAll('[data-ph-tr]').forEach(function(i){i.placeholder=i.getAttribute('data-ph-'+L())});w(em);ci=0;del=false;guess();sug()}
+new MutationObserver(lang).observe(root,{attributes:true,attributeFilter:['class']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){w(em);grow()});window.addEventListener('resize',function(){w(em);grow()});
+lang();tick();
 })()</script>
 </body>
 </html>
