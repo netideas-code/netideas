@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new website for Synchron · Net Ideas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A proposal for Synchron by Aslan Oral, Net Ideas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A new website for Synchron">
+<meta property="og:description" content="A proposal by Aslan Oral · Net Ideas">
+<meta property="og:image" content="https://netideas.studio/synchron/img/og.jpg">
+<meta property="og:url" content="https://netideas.studio/synchron/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500..900&family=Jost:ital,wght@0,400..600;1,400..600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --ink: #0B0B0C;
+  --ink-2: #161617;
+  --paper: #F6F5F2;
+  --paper-2: #E9E7E1;
+  --yellow: #F5C400;
+  --orange: #F47B20;
+  --orange-dk: #B5520C;
+  --soft: #BDBDB7;
+  --soft-dk: #4B4B46;
+  --line: rgba(246,245,242,.16);
+  --line-dk: rgba(11,11,12,.14);
+}
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Jost', Arial, sans-serif;
+}
+section.light { background: var(--paper); color: var(--ink); }
+
+/* type scale: 144 / 80 / 44 / 32 / 28 / 24 */
+.eyebrow {
+  margin: 0;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+section.light .eyebrow { color: var(--orange-dk); }
+
+h1 {
+  margin: 0;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 144px;
+  line-height: .92;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+h2 {
+  margin: 0;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 80px;
+  line-height: .96;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+}
+h3 {
+  margin: 0;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+p { margin: 0; font-size: 30px; line-height: 1.45; color: var(--soft); }
+section.light p { color: var(--soft-dk); }
+.lead { font-size: 36px; line-height: 1.4; color: var(--paper); }
+section.light .lead { color: var(--ink); }
+.y { color: var(--yellow); }
+.o { color: var(--orange); }
+section.light .o { color: var(--orange-dk); }
+.mute { color: var(--soft); }
+section.light .mute { color: var(--soft-dk); }
+
+/* Synchron-style white rectangle button */
+.btn {
+  display: inline-block;
+  padding: 22px 40px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* footer band */
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Archivo', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+section.light .foot { color: var(--soft-dk); }
+.ni { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; letter-spacing: -.02em; text-transform: none; }
+.ni .u { color: var(--yellow); }
+section.light .ni .u { color: var(--orange-dk); }
+.ni .i { font-family: 'Jost', Arial, sans-serif; font-style: italic; font-weight: 500; letter-spacing: 0; }
+
+/* cover */
+.cover-photo { position: absolute; left: 760px; top: 0; width: 1160px; height: 1080px; object-fit: cover; }
+.cover-fade { position: absolute; left: 640px; top: 0; width: 420px; height: 1080px; background: linear-gradient(90deg, #0B0B0C 0%, rgba(11,11,12,0) 100%); }
+.cover-text { position: absolute; left: 128px; top: 196px; width: 900px; display: flex; flex-direction: column; gap: 40px; }
+
+/* shared layout pieces */
+.stack { display: flex; flex-direction: column; gap: 28px; }
+.row { display: flex; gap: 48px; }
+.split { display: flex; gap: 96px; align-items: flex-start; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.card { border-top: 2px solid var(--line); padding-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+section.light .card { border-top-color: var(--line-dk); }
+.card .k { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .2em; color: var(--yellow); }
+section.light .card .k { color: var(--orange-dk); }
+.card p { font-size: 28px; }
+.shot { border-radius: 8px; object-fit: contain; background: var(--ink-2); }
+
+/* leaks table */
+.leaks { width: 1664px; border-collapse: collapse; }
+.leaks th { text-align: left; font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange-dk); padding: 0 24px 16px 0; border-bottom: 2px solid var(--ink); }
+.leaks td { font-size: 28px; line-height: 1.35; color: var(--soft-dk); padding: 18px 24px 18px 0; border-bottom: 1px solid var(--line-dk); vertical-align: top; }
+.leaks td.what { color: var(--ink); font-weight: 600; width: 460px; }
+
+/* statement slide (accent) */
+section.accent { background: var(--yellow); color: var(--ink); }
+section.accent .eyebrow { color: var(--ink); }
+section.accent p { color: #2A2A27; }
+section.accent .foot { color: #2A2A27; }
+section.accent .ni .u { color: var(--ink); }
+.pillar { border-top: 3px solid var(--ink); padding-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.pillar .k { font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: .2em; }
+
+/* wireframe */
+.wire { display: flex; flex-direction: column; gap: 10px; width: 560px; }
+.blk { background: var(--paper-2); border-radius: 6px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+.blk.dark { background: var(--ink); color: var(--paper); }
+.blk .n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 24px; }
+.blk .t { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; }
+.notes { display: flex; flex-direction: column; gap: 22px; flex: 1; }
+.note { display: flex; gap: 24px; align-items: baseline; }
+.note .n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 24px; color: var(--orange-dk); width: 48px; flex: none; }
+.note p { font-size: 28px; }
+.note b { color: var(--ink); font-weight: 600; }
+
+/* product mock */
+.pm { display: flex; gap: 72px; align-items: center; }
+.pm-img { width: 600px; height: 756px; object-fit: cover; border-radius: 8px; background: #FFFFFF; }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--line); }
+.num { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.num b { font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; color: var(--paper); }
+.num span { font-size: 24px; color: var(--soft); }
+.chips { display: flex; gap: 14px; flex-wrap: wrap; }
+.chip { border: 2px solid var(--line); border-radius: 999px; padding: 10px 24px; font-family: 'Archivo', Arial, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .06em; color: var(--paper); }
+.chip.on { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.buy { display: flex; justify-content: space-between; align-items: center; background: var(--paper); color: var(--ink); padding: 22px 32px; font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* proof */
+.proof { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; }
+.proof img { width: 100%; object-fit: cover; border-radius: 8px; }
+.ticks { display: flex; flex-direction: column; gap: 18px; }
+.tick { display: flex; gap: 18px; align-items: baseline; font-size: 28px; line-height: 1.35; color: var(--soft); }
+.tick .k { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 24px; color: var(--yellow); flex: none; }
+
+/* motion */
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.fadein { animation: fadein 1.1s ease both; }
+@keyframes fadein { from { opacity: 0; } }
+
+.cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.who .card { border-top: 3px solid var(--yellow); gap: 20px; }
+.who .card h3 { font-size: 40px; }
+
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#050506}
+body{-webkit-font-smoothing:antialiased;scroll-snap-type:y proximity}
+#deck{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0 48px}
+.frame{position:relative;width:min(100vw - 32px,(100vh - 32px)*16/9);aspect-ratio:16/9;overflow:hidden;border-radius:10px;scroll-snap-align:center;background:#0B0B0C}
+.frame>section{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.frame:not(.in) .rise,.frame:not(.in) .fadein{animation:none;opacity:0}
+@media (max-width:700px){#deck{gap:10px;padding:10px 0 32px}.frame{width:calc(100vw - 20px);border-radius:6px}}
+.hint{position:fixed;right:20px;bottom:18px;font:500 13px/1 'Jost',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84;pointer-events:none}
+@media (max-width:700px){.hint{display:none}}
+
+</style>
+</head>
+<body>
+<main id="deck">
+<div class="frame" id="s1">
+<section id="cover" data-transition="fade">
+<img loading="eager" class="cover-photo fadein" src="img/s-hero-photo.jpg" alt="Synchron Ti300M Poseidon Deep Black on a black strap among vintage diving gauges">
+<div class="cover-fade"></div>
+<div class="cover-text">
+<p class="eyebrow rise">Synchron × Net Ideas</p>
+<h1 class="rise d1" style="font-size:120px">A new website for Synchron.</h1>
+<p class="lead rise d2" style="width:640px">A proposal from Aslan Oral: watch collector, watch brand owner and website designer.</p>
+<p class="rise d3">December 2026</p>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>01</span></div>
+</section>
+</div>
+<div class="frame" id="s2">
+<section id="who" data-transition="fade">
+<p class="eyebrow rise">Who I am</p>
+<h2 class="rise d1" style="margin-top:24px">Aslan Oral.</h2>
+<p class="lead rise d2" style="margin-top:28px;width:1400px">I look at Synchron from three sides at once.</p>
+<div class="who rise d3" style="margin-top:72px">
+<div class="card"><p class="k">01</p><h3>Watch collector</h3><p>I own two Synchron watches and wear them.</p></div>
+<div class="card"><p class="k">02</p><h3>Watch brand owner</h3><p>I founded KOMPAS Watches, so I know the daily work of selling watches online.</p></div>
+<div class="card"><p class="k">03</p><h3>Website designer</h3><p>I run Net Ideas, a design studio. I designed and built kompaswatches.com myself.</p></div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>02</span></div>
+</section>
+</div>
+<div class="frame" id="s3">
+<section id="why" class="light" data-transition="fade">
+<div class="split">
+<div class="stack" style="width:960px;gap:32px">
+<p class="eyebrow rise">Why Synchron</p>
+<h2 class="rise d1">I have followed Synchron for a long time.</h2>
+<p class="lead rise d2">I have admired the brands you have brought back: Doxa SUB, Aquadive, ISOfrane, Tropic, Aquastar and now Synchron.</p>
+<p class="rise d3">The Ti300M is one of my favourite dive watches. It deserves a website of the same quality.</p>
+<p class="rise d4">That is why I would like to design a new website for Synchron.</p>
+</div>
+<img loading="lazy" class="fadein" src="img/p-poseidon.jpg" alt="Synchron Ti300M Poseidon with yellow dial on a NATO strap" style="width:600px;height:756px;object-fit:cover;border-radius:8px;margin-top:-24px">
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>03</span></div>
+</section>
+</div>
+<div class="frame" id="s4">
+<section id="bring" class="accent" data-transition="fade">
+<p class="eyebrow rise">What I can bring</p>
+<h2 class="rise d1" style="margin-top:24px">What a new website would do for Synchron.</h2>
+<div class="cards rise d2" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 72px;margin-top:64px">
+<div class="pillar"><p class="k">SHOW THE WATCHES PROPERLY</p><p>Larger photographs and less clutter, so every edition looks as premium as it is.</p></div>
+<div class="pillar"><p class="k">MAKE BUYING EASIER</p><p>A clear path from first look to checkout, on phones as well as computers.</p></div>
+<div class="pillar"><p class="k">BE FOUND</p><p>Set up for Google and for AI assistants such as ChatGPT, so people looking for a titanium dive watch find Synchron.</p></div>
+<div class="pillar"><p class="k">TELL THE STORY</p><p>Le Locle in 1968, the Poseidon partnership and the revivals, told in order.</p></div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>04</span></div>
+</section>
+</div>
+<div class="frame" id="s5">
+<section id="works" data-transition="fade">
+<p class="eyebrow rise">The current site</p>
+<h2 class="rise d1" style="margin-top:24px">What already works well.</h2>
+<img loading="lazy" class="rise d2" src="img/s-collection.jpg" alt="The Synchron Ti300M collection grid on synchronusa.com" style="width:1664px;height:280px;object-fit:cover;object-position:center top;border-radius:8px;margin-top:40px;object-position:50% 77.554%">
+<div class="cards rise d3" style="margin-top:40px">
+<div class="card"><p class="k">PHOTOGRAPHY</p><p>Excellent. It already sets the mood.</p></div>
+<div class="card"><p class="k">“SCULPTED, NOT PRINTED.”</p><p>A strong line that deserves more space.</p></div>
+<div class="card"><p class="k">DAY AND NIGHT</p><p>The lume comparison is a smart idea.</p></div>
+<div class="card"><p class="k">HISTORY</p><p>Le Locle and the Poseidon partnership are a real story.</p></div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>05</span></div>
+</section>
+</div>
+<div class="frame" id="s6">
+<section id="leaks" class="light" data-transition="fade">
+<p class="eyebrow rise">The current site</p>
+<h2 class="rise d1" style="margin-top:24px">Small things I noticed.</h2>
+<table class="leaks rise d2" style="margin-top:40px">
+<tr><th>What I noticed</th><th>Suggested fix</th></tr>
+<tr><td class="what">Two phone numbers</td><td>The page shows +1 877-668-1772, but tapping it dials +1 877 255 5017.</td></tr>
+<tr><td class="what">Press logos</td><td>Hodinkee and Fratello link to one broken address. Link each to its article.</td></tr>
+<tr><td class="what">“Copyright © 2023”</td><td>Update the year in the footer.</td></tr>
+<tr><td class="what">“####” in the imprint</td><td>The US and Canada phone number is missing.</td></tr>
+<tr><td class="what">Newsletter pop-up</td><td>It covers the main photo after a few seconds. Show it later.</td></tr>
+<tr><td class="what">Image descriptions</td><td>Many read “Images” or “Logo”. Proper ones help Google.</td></tr>
+<tr><td class="what">Repetition</td><td>The same specification list appears three times on the homepage.</td></tr>
+</table>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>06</span></div>
+</section>
+</div>
+<div class="frame" id="s7">
+<section id="home" class="light" data-transition="fade">
+<p class="eyebrow rise">The new site</p>
+<h2 class="rise d1" style="margin-top:24px">The homepage, in seven parts.</h2>
+<div class="row" style="margin-top:48px;gap:96px;align-items:flex-start">
+<div class="wire rise d2">
+<div class="blk dark"><span class="t">Opening</span><span class="n">01</span></div>
+<div class="blk"><span class="t">The Ti300M</span><span class="n">02</span></div>
+<div class="blk dark"><span class="t">Day and night</span><span class="n">03</span></div>
+<div class="blk"><span class="t">History</span><span class="n">04</span></div>
+<div class="blk"><span class="t">Marauder</span><span class="n">05</span></div>
+<div class="blk"><span class="t">Press</span><span class="n">06</span></div>
+<div class="blk dark"><span class="t">Newsletter</span><span class="n">07</span></div>
+</div>
+<div class="notes rise d3">
+<div class="note"><span class="n">01</span><p><b>One large photograph</b> and “Sculpted, not printed.”</p></div>
+<div class="note"><span class="n">02</span><p><b>All three editions</b> side by side, with prices.</p></div>
+<div class="note"><span class="n">03</span><p><b>The lume comparison</b>, across the full width.</p></div>
+<div class="note"><span class="n">04</span><p><b>From Le Locle in 1968</b> to today.</p></div>
+<div class="note"><span class="n">05</span><p><b>Pre-order details</b> and current status.</p></div>
+<div class="note"><span class="n">06</span><p><b>Each logo linked</b> to its own article.</p></div>
+<div class="note"><span class="n">07</span><p><b>At the end of the page</b>, not over the photo.</p></div>
+</div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>07</span></div>
+</section>
+</div>
+<div class="frame" id="s8">
+<section id="product" data-transition="fade">
+<div class="pm">
+<img loading="lazy" class="pm-img fadein" src="img/p-deepblack.jpg" alt="Synchron Ti300M Poseidon Deep Black with black dial on a yellow strap">
+<div class="stack" style="flex:1;gap:32px">
+<p class="eyebrow rise">The new site</p>
+<h2 class="rise d1" style="font-size:72px">The product page.</h2>
+<p class="rise d2">The key numbers, large and clear. All editions on one page. The buy button always in view.</p>
+<div class="nums rise d2">
+<div class="num"><b>41 mm</b><span>Case</span></div>
+<div class="num"><b>11.9 mm</b><span>Height</span></div>
+<div class="num"><b>48 g</b><span>Weight</span></div>
+<div class="num"><b>300 m</b><span>Water resistance</span></div>
+<div class="num"><b>SW200-1</b><span>Movement</span></div>
+<div class="num"><b>Grade 5</b><span>Titanium</span></div>
+</div>
+<div class="chips rise d3"><span class="chip">Sealab</span><span class="chip">Poseidon</span><span class="chip on">Deep Black</span><span class="chip">Day</span><span class="chip">Night</span></div>
+<div class="buy rise d4"><span>Ti300M Deep Black · $1,490</span><span>Add to cart →</span></div>
+</div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>08</span></div>
+</section>
+</div>
+<div class="frame" id="s9">
+<section id="proof" data-transition="fade">
+<p class="eyebrow rise">My work</p>
+<h2 class="rise d1" style="margin-top:24px">kompaswatches.com, designed and built by me.</h2>
+<div class="row rise d2" style="margin-top:40px;gap:24px">
+<img loading="lazy" src="img/k-hero.jpg" alt="KOMPAS Watches homepage hero" style="width:900px;height:460px;object-fit:cover;border-radius:8px">
+<img loading="lazy" src="img/k-3d.jpg" alt="KOMPAS 3D watch that turns as the page scrolls" style="width:370px;height:460px;object-fit:cover;border-radius:8px">
+<img loading="lazy" src="img/k-north-mobile.jpg" alt="KOMPAS North product page on a phone" style="width:346px;height:460px;object-fit:cover;object-position:top;border-radius:8px">
+</div>
+<div class="row rise d3" style="margin-top:36px;gap:48px">
+<div class="tick" style="flex:1"><span class="k">01</span><span>Brand, design and website</span></div>
+<div class="tick" style="flex:1"><span class="k">02</span><span>A 3D watch that turns as you scroll</span></div>
+<div class="tick" style="flex:1"><span class="k">03</span><span>Made for phones first</span></div>
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>09</span></div>
+</section>
+</div>
+<div class="frame" id="s10">
+<section id="next">
+<div class="split" style="align-items:center">
+<div class="stack" style="width:960px;gap:32px">
+<p class="eyebrow rise">My offer</p>
+<h2 class="rise d1" style="font-size:96px">Would you be <span class="y">interested?</span></h2>
+<p class="lead rise d2">I would like to design a new website for Synchron. To start, I will make a free mock-up of the homepage and one product page.</p>
+<p class="rise d3">No cost and no obligation. If you like it, we talk. If not, the ideas are yours to keep.</p>
+<div class="stack rise d4" style="gap:8px;margin-top:8px">
+<p class="lead">Aslan Oral</p>
+<p>Founder, KOMPAS Watches · Founder, Net Ideas</p>
+<p>aslanoral@gmail.com</p>
+<p>kompaswatches.com · netideas.studio</p>
+</div>
+</div>
+<img loading="lazy" class="fadein" src="img/p-sealab.jpg" alt="Synchron Ti300M Sealab with orange accents" style="width:600px;height:756px;object-fit:cover;border-radius:8px">
+</div>
+<div class="foot"><span class="ni">net<span class="u">_</span><span class="i">ideas</span></span><span>10</span></div>
+</section>
+</div>
+</main>
+<div class="hint">↓ scroll or use arrow keys</div>
+<script>
+const frames=[...document.querySelectorAll('.frame')];
+function fit(){for(const f of frames){f.firstElementChild.style.transform='scale('+(f.clientWidth/1920)+')'}}
+addEventListener('resize',fit);fit();
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)e.target.classList.add('in')}},{threshold:.35});
+frames.forEach(f=>io.observe(f));
+function cur(){let b=0,d=1e9;frames.forEach((f,i)=>{const r=f.getBoundingClientRect();const x=Math.abs(r.top+r.height/2-innerHeight/2);if(x<d){d=x;b=i}});return b}
+addEventListener('keydown',e=>{let k=e.key,i=cur();
+ if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){i=Math.min(frames.length-1,i+1)}
+ else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){i=Math.max(0,i-1)}else return;
+ e.preventDefault();frames[i].scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
