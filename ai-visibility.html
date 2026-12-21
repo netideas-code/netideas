@@ -118,6 +118,29 @@
   .pill .ar svg{width:17px;height:17px}
   .pill.solid .ar{background:rgba(0,0,0,.14)}
   @media (prefers-reduced-motion:reduce){.ar svg{transition:none}}
+
+  /* service page v2 (21 Dec 2026): centred, dashed list with one-line explanations, blue quote box, no lines */
+  main{padding-top:clamp(16px,2.6vh,32px)}
+  .svc .top{text-align:center;margin-top:clamp(12px,2.6vh,32px)}
+  .svc h1{margin:0;font-size:clamp(46px,min(7.6vw,10.5vh),128px)}
+  .svc .top .line{margin:clamp(12px,1.8vh,20px) auto 0;font-size:clamp(22px,min(2.3vw,3.4vh),34px);max-width:28ch}
+  .svc .y1{margin-top:clamp(24px,4.6vh,56px)}
+  .svc .yk{display:block;text-align:center;color:var(--blue);margin-bottom:clamp(16px,2.6vh,24px)}
+  .svc .rl{list-style:none;margin:0 auto;padding:0;width:fit-content;max-width:100%;display:grid;grid-template-columns:auto minmax(0,42ch);column-gap:clamp(24px,3vw,48px);row-gap:clamp(8px,1.4vh,14px)}
+  .svc .rl li{display:contents}
+  .svc .rl b{font-weight:700;font-size:clamp(28px,min(3vw,4.6vh),50px);letter-spacing:-.05em;line-height:1;padding:clamp(3px,.6vh,6px) 0}
+  .svc .rl b::before{content:"";display:inline-block;width:.42em;height:.085em;margin-right:.12em;background:var(--blue);vertical-align:-.04em}
+  .svc .rl small{align-self:center;color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.45}
+  .svc .bot{margin-top:clamp(24px,4.6vh,56px);display:flex;justify-content:center}
+  .qbox{flex:0 1 720px;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;border-radius:20px;background:var(--blue);color:#fff;text-decoration:none;padding:clamp(18px,2vw,28px) clamp(18px,2vw,28px) clamp(18px,2vw,28px) clamp(24px,2.6vw,40px);transition:background .3s}
+  .qbox:hover{background:#0832D9}
+  .qbox .mono{display:block;color:rgba(255,255,255,.75);margin-bottom:6px}
+  .qbox b{display:block;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.045em;line-height:1.05}
+  .qbox b em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.03em}
+  .qbox .wbtn{height:66px;font-size:20px;font-weight:600;background:#fff;border-color:#fff;color:var(--blue);flex:none;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  .qbox .wbtn .ar{border-left-color:rgba(11,59,255,.18);color:var(--blue)}
+  .qbox:hover .wbtn{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+  @media (max-width:700px){.svc .rl{grid-template-columns:auto}.svc .rl small{margin-bottom:12px}.qbox .wbtn{width:100%;justify-content:space-between;padding-left:24px}}
 </style>
 </head>
 <body>
@@ -134,21 +157,14 @@
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="mbar"><span class="mono"><span data-l="tr">Menü_</span><span data-l="en">Menu_</span></span><button class="pill mono" id="mclose" type="button" aria-label="Close menu"><span data-l="tr">Kapat</span><span data-l="en">Close</span></button></div><div class="mbody"><section><a class="big" href="./#what"><span data-l="tr">Hizmetler</span><span data-l="en">Services</span></a><div class="msub"><span class="k mono">lab_</span><a href="brand-strategy"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></a><a href="ai-visibility" class="on" aria-current="page"><span data-l="tr">AI görünürlüğü (GEO)</span><span data-l="en">AI visibility (GEO)</span></a><a href="lead-generation">Lead generation</a></div><div class="msub"><span class="k mono">studio_</span><a href="identity"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></a><a href="websites"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></a><a href="social-media"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></a></div></section><section><a class="big" href="work"><span data-l="tr">İşler</span><span data-l="en">Work</span></a></section><section><a class="big" href="resources"><span data-l="tr">Kaynaklar</span><span data-l="en">Resources</span></a><div class="msub"><a href="ai-blog">AI Blog</a><a href="resources#blog">Blog</a><a href="resources#guides"><span data-l="tr">Rehberler &amp; Checklist'ler</span><span data-l="en">Guides &amp; checklists</span></a><a href="resources#tools"><span data-l="tr">Araçlar</span><span data-l="en">Tools</span></a><a href="resources#glossary"><span data-l="tr">Sözlük</span><span data-l="en">Glossary</span></a></div></section><section><a class="big" href="about"><span data-l="tr">Hakkımızda</span><span data-l="en">About</span></a></section><section><a class="big" href="contact#quote"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></section></div><div class="mfoot"><a class="pill solid cta" href="contact#quote"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></div></div>
 
 <main>
+  <div class="svc">
   <div class="crumb mono rv" style="--i:0">
     <a href="./#what"><span class="ar bk" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span><span data-l="tr">Hizmetler</span><span data-l="en">Services</span></a>
     <span lang="en">05_ Technical execution</span>
   </div>
-  <h1 class="rv" style="--i:1"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></h1>
-  <p class="line rv" style="--i:2"><span data-l="tr">ChatGPT, Gemini ve Google AI Overviews cevaplarında markanızın adı geçsin.</span><span data-l="en">Get your brand named in answers from ChatGPT, Gemini and Google AI Overviews.</span></p>
-
-  <section class="get rv" style="--i:3" aria-label="Deliverables">
-    <span class="mono"><span data-l="tr">Alacağınız_</span><span data-l="en">You get_</span></span>
-    <ul><li><span data-l="tr">AI görünürlük analizi</span><span data-l="en">AI visibility audit</span></li><li><span data-l="tr">AI arama içeriği</span><span data-l="en">AI-search content</span></li><li><span data-l="tr">Yapılandırılmış veri</span><span data-l="en">Structured data</span></li><li><span data-l="tr">Aylık rapor</span><span data-l="en">Monthly report</span></li></ul>
-  </section>
-
-  <div class="next rv" style="--i:4">
-    <a class="pill solid cta" href="contact#quote"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
-    <a class="big" href="lead-generation"><span class="mono"><span data-l="tr">Sıradaki</span><span data-l="en">Next</span>_</span>Lead generation<span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
+  <div class="top"><h1 class="rv" style="--i:1"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></h1><p class="line rv" style="--i:2"><span data-l="tr">ChatGPT, Gemini ve Google AI Overviews cevaplarında markanızın adı geçsin.</span><span data-l="en">Get your brand named in answers from ChatGPT, Gemini and Google AI Overviews.</span></p></div>
+  <section class="y1 rv" style="--i:3" aria-label="Deliverables"><span class="mono yk"><span data-l="tr">Alacağınız_</span><span data-l="en">You get_</span></span><ul class="rl"><li><b><span data-l="tr">AI görünürlük analizi</span><span data-l="en">AI visibility audit</span></b><small><span data-l="tr">AI cevaplarında bugün nerede durduğunuzu ölçeriz.</span><span data-l="en">We measure where you stand in AI answers today.</span></small></li><li><b><span data-l="tr">AI arama içeriği</span><span data-l="en">AI-search content</span></b><small><span data-l="tr">AI’ın alıntılayacağı net ve sayılı içerikler yazarız.</span><span data-l="en">We write clear, fact-rich content AI can quote.</span></small></li><li><b><span data-l="tr">Yapılandırılmış veri</span><span data-l="en">Structured data</span></b><small><span data-l="tr">Sitenize AI’ın okuyacağı işaretlemeleri ekleriz.</span><span data-l="en">We add the markup AI reads on your site.</span></small></li><li><b><span data-l="tr">Aylık rapor</span><span data-l="en">Monthly report</span></b><small><span data-l="tr">Hangi cevaplarda adınızın geçtiğini her ay raporlarız.</span><span data-l="en">Each month we report which answers name you.</span></small></li></ul></section>
+  <div class="bot rv" style="--i:4"><a class="qbox" href="contact#quote"><span><span class="mono"><span data-l="tr">teklif al_</span><span data-l="en">get a quote_</span></span><b><span data-l="tr">ChatGPT’de <em>adınız</em> geçsin.</span><span data-l="en">Let’s get your <em>name</em> into ChatGPT.</span></b></span><span class="pill cta wbtn"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></span></a></div>
   </div>
 </main>
 
