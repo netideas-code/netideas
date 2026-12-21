@@ -262,6 +262,103 @@
   .way.run.hint{box-shadow:0 0 0 3px var(--blue),0 0 0 6px #fff}
   @media (max-width:700px){.ask-2 .row .pill{width:100%;justify-content:space-between;padding-left:24px}}
   @media (prefers-reduced-motion:reduce){.ask-2,.svc button{transition:none}.svc button.on{animation:none}}
+
+  .qf{background:#F4F4F2;border-radius:22px;padding:clamp(24px,3.2vw,44px);position:relative}
+  .qf .k{display:block;color:var(--blue);margin-bottom:14px}
+  .qf h2{margin:0;font-weight:700;font-size:clamp(28px,3.2vw,46px);letter-spacing:-.05em;line-height:1.05}
+  .qf .h2b{margin-top:clamp(26px,3.6vh,40px)}
+  .sp{width:1em;height:1em;fill:currentColor;flex:none}
+  /* the box you talk to */
+  .say{position:relative;margin-top:18px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:0 18px;border:2px solid transparent;transition:border-color .25s}
+  .say>.sp{color:var(--blue);font-size:20px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .say.busy>.sp{animation:spin 1.1s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes spin{to{transform:rotate(180deg) scale(.85)}}
+  .say:focus-within{border-color:var(--blue)}
+  .say input{flex:1;min-width:0;border:0;outline:none;background:none;font:600 clamp(18px,1.6vw,22px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;padding:18px 0;color:var(--ink)}
+  .say .ph{position:absolute;left:52px;right:60px;top:50%;transform:translateY(-50%);pointer-events:none;color:#A3A3A0;font:500 clamp(18px,1.6vw,22px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+  .say .ph::after{content:"";display:inline-block;width:2px;height:1em;background:#C8C8C4;vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .say.typed .ph{display:none}
+  .think{display:flex;gap:4px;opacity:0;transition:opacity .2s}
+  .say.busy .think{opacity:1}
+  .think i{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:dot 1s infinite}
+  .think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .fix{margin:8px 0 0 4px;font-size:12px;color:var(--muted);min-height:1.3em}
+  .fix s{text-decoration:line-through;color:#B0B0AC}
+  .fix b{color:var(--blue);font-weight:500}
+  /* cards */
+  .tiles{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .tile,.sg{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:#fff;border-radius:16px;transition:background .25s,color .25s,transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  .tile{padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-height:88px}
+  .tile b{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.03em;line-height:1.1}
+  .tile b::before{content:"";display:inline-block;width:.42em;height:.085em;margin-right:.12em;background:var(--blue);vertical-align:-.04em;transition:background .2s}
+  .tile small{font-size:13px;color:var(--muted);transition:color .2s}
+  .tile:hover,.sg:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,17,17,.08)}
+  .tile[aria-pressed=true]{background:var(--blue);color:#fff}
+  .tile[aria-pressed=true] b::before{background:#fff}
+  .tile[aria-pressed=true] small{color:rgba(255,255,255,.78)}
+  .tile.pop{animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.035)}100%{transform:scale(1)}}
+  .tile.sugg{box-shadow:inset 0 0 0 2px var(--blue)}
+  .gb{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
+  .gb .sp{font-size:10px}
+  .tile.g .gb,.sg.g .gb{opacity:.9;transform:none}
+  .tile.g:not([aria-pressed=true]) .gb{color:var(--blue)}
+  .tile:focus-visible,.sg:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .pair{margin:12px 0 0 4px;min-height:1.4em;font-size:16px;color:var(--muted);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+  .pair.on{opacity:1;transform:none}
+  .pair button{all:unset;cursor:pointer;color:var(--blue);font-weight:600;margin-left:6px}
+  .pair button:hover{text-decoration:underline}
+  .seg{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px}
+  .sg{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+  .sg .mono{font-size:12px;color:var(--blue)}
+  .sg b{font-size:20px;letter-spacing:-.03em}
+  .sg[aria-checked=true]{background:var(--ink);color:#fff}
+  .sg[aria-checked=true] .mono{color:#7E97FF}
+  .sg.g:not([aria-checked=true]) .gb{color:var(--blue)}
+  /* finish */
+  .fin{margin-top:clamp(26px,3.6vh,40px);display:flex;align-items:flex-start;gap:14px 16px;flex-wrap:wrap}
+  .em,.site{display:flex;flex-direction:column;gap:6px;min-width:240px}
+  .em{flex:1;max-width:460px}.site{flex:0 1 240px}
+  .em .mono,.site .mono{font-size:12px;color:var(--muted)}
+  .em input,.site input{font:700 clamp(20px,1.8vw,24px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--blue);background:#fff;border:2px solid transparent;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s}
+  .em input:focus,.site input:focus{border-color:var(--blue)}
+  .em input.err{border-color:#D92D20}
+  .emw{position:relative;display:block}
+  .emw input{width:100%;box-sizing:border-box}
+  .ghost{position:absolute;inset:0;padding:16px 18px;font:700 clamp(20px,1.8vw,24px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:pre;overflow:hidden;pointer-events:none}
+  .ghost i{font-style:normal;visibility:hidden}
+  .ghost b{font-weight:700;color:#B8C3F5}
+  .acs{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+  .acs:empty{display:none}
+  .acs button{all:unset;cursor:pointer;font:500 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--blue);background:#fff;border-radius:99px;padding:8px 11px;transition:background .2s,color .2s}
+  .acs button:hover,.acs button.on{background:var(--blue);color:#fff}
+  .qf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .emh{font-size:14px;color:var(--muted);min-height:1.3em;margin-left:4px}
+  .emh button{all:unset;cursor:pointer;color:var(--blue);font-weight:600}
+  .emh b{color:var(--ink)}
+  .site[hidden]{display:none}
+  .site:not([hidden]){animation:stIn .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes stIn{from{opacity:0;transform:translateX(10px)}}
+  .send{height:62px;font-size:19px;margin-top:24px}
+  .send[disabled]{opacity:.35;pointer-events:none}
+  .brief{margin-top:18px;display:flex;gap:12px;align-items:flex-start;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+  .brief.on{opacity:1;transform:none}
+  .brief>.sp{color:var(--blue);font-size:16px;margin-top:3px}
+  .brief .mono{font-size:12px;color:var(--blue)}
+  .bt{margin:4px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;letter-spacing:-.01em;max-width:62ch}
+  .bt b{font-weight:700}
+  .bt.typing::after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-.15em;margin-left:2px;animation:blink .8s steps(1) infinite}
+  .ok{display:none}
+  .qf.done>*:not(.ok){display:none!important}
+  .qf.done .ok{display:block}
+  .ok>b{display:block;font-size:clamp(40px,5.6vw,88px);letter-spacing:-.055em;line-height:1}
+  .ok>b em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;color:var(--blue);letter-spacing:-.03em}
+  .okp{font-size:19px;margin:16px 0 0;max-width:56ch}
+  .ok .mono{color:var(--muted);margin:12px 0 0}
+  @media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}.say .ph{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){.say.busy>.sp,.think i,.tile.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -285,7 +382,22 @@
     <a data-k="genel" class="pill solid cta mail" href="#" data-u="hello" data-d="netideas.studio"><span data-l="tr">E-posta yaz</span><span data-l="en">Write an email</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
     <button class="pill cta copy mono" id="copy" type="button"><span class="n"><span data-l="tr">Adresi kopyala</span><span data-l="en">Copy address</span></span><span class="y"><span data-l="tr">Kopyalandı ✓</span><span data-l="en">Copied ✓</span></span><span class="ar cp" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span></button>
   </div>
-  <section class="ask rv" style="--i:4" id="quote" aria-label="Get a quote"><form class="askf" id="ask" novalidate><div class="ask-in"><span class="mono kick2"><span data-l="tr">teklif alın_</span><span data-l="en">get a quote_</span></span><label class="ask-q"><span><span data-l="tr">İhtiyacımız:</span><span data-l="en">We need</span></span><textarea class="ask-need" name="need" rows="1" required spellcheck="false" autocomplete="off"></textarea></label><p class="ask-fix mono" id="gfix" aria-live="polite"></p><ul class="svc" id="gsvc" aria-label="Services"></ul><p class="ask-guess" id="gtext" aria-live="polite"></p><div class="ask-2"><div><div class="row"><p class="ask-mail"><span class="ask-m" aria-hidden="true"></span><span data-l="tr">Size</span><span data-l="en">We’ll write to you at</span><label><span class="sr"><span data-l="tr">E-posta</span><span data-l="en">Email</span></span><input name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false" placeholder="ad@firma.com" data-ph-tr="ad@firma.com" data-ph-en="you@company.com"></label><span data-l="tr"> adresinden yazalım.</span><span data-l="en">.</span><span class="ask-sug mono" id="gsug" aria-live="polite"></span></p><button class="pill solid cta" type="submit"><span data-l="tr">Teklif iste</span><span data-l="en">Get my quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></button></div></div></div><input class="hp" type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true"></div><div class="ask-ok" aria-live="polite"><span class="mono kick2"><span data-l="tr">gönderildi_</span><span data-l="en">sent_</span></span><h3><em><span data-l="tr">Aldık,</span><span data-l="en">Got it,</span></em> <span data-l="tr">teşekkürler.</span><span data-l="en">thank you.</span></h3><p><span data-l="tr">Teklifimizi <b class=okmail></b> adresine gönderiyoruz.</span><span data-l="en">We’ll send your quote to <b class=okmail></b>.</span></p><button class="pill cta" type="button" id="again"><span data-l="tr">Yeni talep</span><span data-l="en">New request</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></button></div></form></section>
+  <section class="ask rv" style="--i:4" id="quote" aria-label="Get a quote"><form class="qf" novalidate>
+<span class="mono k"><span data-l="tr">teklif al_</span><span data-l="en">get a quote_</span></span>
+<h2><span data-l="tr">Ne lazım?</span><span data-l="en">What do you need?</span></h2>
+<input class="hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="say"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><input type="text" autocomplete="off" spellcheck="false" aria-label="Ne lazım?"><span class="ph" aria-hidden="true"></span><span class="think" aria-hidden="true"><i></i><i></i><i></i></span></label>
+<p class="fix mono" aria-live="polite"></p>
+<div class="tiles" role="group"><button type="button" class="tile" data-k="web" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Web sitesi</span><span data-l="en">Website</span></b><small><span data-l="tr">tasarım, kod, SEO</span><span data-l="en">design, build, SEO</span></small></button><button type="button" class="tile" data-k="identity" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Logo & kimlik</span><span data-l="en">Logo & identity</span></b><small><span data-l="tr">logo, renk, rehber</span><span data-l="en">logo, colour, guide</span></small></button><button type="button" class="tile" data-k="social" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></b><small><span data-l="tr">plan, post, reels</span><span data-l="en">plan, posts, reels</span></small></button><button type="button" class="tile" data-k="seo" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">SEO/GEO</span><span data-l="en">SEO/GEO</span></b><small><span data-l="tr">Google ve ChatGPT</span><span data-l="en">Google and ChatGPT</span></small></button><button type="button" class="tile" data-k="ads" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Reklam</span><span data-l="en">Ads</span></b><small><span data-l="tr">Google, Meta, LinkedIn</span><span data-l="en">Google, Meta, LinkedIn</span></small></button><button type="button" class="tile" data-k="lead" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Yeni müşteri</span><span data-l="en">New leads</span></b><small><span data-l="tr">landing, e-posta</span><span data-l="en">landing pages, email</span></small></button><button type="button" class="tile" data-k="strategy" aria-pressed="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">tahmin</span><span data-l="en">guess</span></span><b><span data-l="tr">Strateji</span><span data-l="en">Strategy</span></b><small><span data-l="tr">konum, mesaj, hikâye</span><span data-l="en">position, message, story</span></small></button></div>
+<p class="pair" aria-live="polite"></p>
+<h2 class="h2b"><span data-l="tr">Nasıl çalışalım?</span><span data-l="en">How should we work?</span></h2>
+<div class="seg" role="radiogroup"><button type="button" class="sg" data-t="p" role="radio" aria-checked="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">önerimiz</span><span data-l="en">our pick</span></span><span class="mono"><span data-l="tr">proje_</span><span data-l="en">project_</span></span><b><span data-l="tr">Bir kez</span><span data-l="en">Once</span></b></button><button type="button" class="sg" data-t="m" role="radio" aria-checked="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">önerimiz</span><span data-l="en">our pick</span></span><span class="mono"><span data-l="tr">aylık_</span><span data-l="en">monthly_</span></span><b><span data-l="tr">Her ay</span><span data-l="en">Every month</span></b></button><button type="button" class="sg" data-t="a" role="radio" aria-checked="false"><span class="gb"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><span data-l="tr">önerimiz</span><span data-l="en">our pick</span></span><span class="mono"><span data-l="tr">ön analiz_</span><span data-l="en">first look_</span></span><b><span data-l="tr">Önce bir bakın</span><span data-l="en">Take a look first</span></b></button></div>
+<div class="fin"><label class="em"><span class="mono"><span data-l="tr">e-posta_</span><span data-l="en">email_</span></span><span class="emw"><input type="text" inputmode="email" name="email" placeholder="ad@firma.com" autocomplete="email" spellcheck="false" autocapitalize="off"><span class="ghost" aria-hidden="true"><i></i><b></b></span></span><span class="acs"></span><span class="emh"></span></label>
+<label class="site" hidden><span class="mono"><span data-l="tr">siteniz_ (varsa)</span><span data-l="en">your site_ (if any)</span></span><input type="text" placeholder="firma.com" spellcheck="false"></label>
+<button class="pill solid cta send" type="submit"><span data-l="tr">Teklif iste</span><span data-l="en">Get my quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></button></div>
+<div class="brief" aria-live="polite"><svg class="sp" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 4.2 2.8 6.6 8 8-5.2 1.4-7.5 3.8-8 8-.5-4.2-2.8-6.6-8-8 5.2-1.4 7.5-3.8 8-8z"/></svg><div><span class="mono"><span data-l="tr">talebiniz_</span><span data-l="en">your request_</span></span><p class="bt"></p></div></div>
+<div class="ok"><b><em><span data-l="tr">Aldık,</span><span data-l="en">Got it,</span></em> <span data-l="tr">teşekkürler.</span><span data-l="en">thank you.</span></b><p class="okp"></p></div>
+</form></section>
   <section class="flow rv" style="--i:5" aria-label="How we work"><span class="mono kick2"><span data-l="tr">Nasıl çalışırız_</span><span data-l="en">How we work_</span></span><div class="flow-g"><article class="way plan" id="analiz"><span class="mono tag"><span data-l="tr">ön analiz_</span><span data-l="en">first look_</span></span><div class="pr"><h3><span data-l="tr">Planlarız,</span><span data-l="en">We plan it,</span></h3><div class="pr-r"><p class="sub"><span data-l="tr">Her iş ücretsiz bir ön analizle başlar.</span><span data-l="en">Every job starts with a free first look.</span></p><a class="pill solid cta qpick" href="#quote" data-k="analiz"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></div></div></article><article class="way build" id="proje"><span class="mono tag"><span data-l="tr">proje_</span><span data-l="en">project_</span></span><h3><span data-l="tr">yaparız,</span><span data-l="en">build it,</span></h3><p class="sub"><span data-l="tr">Kimlik, site, GEO kurulumu. Bir kez, baştan sona.</span><span data-l="en">Identity, website, GEO setup. Once, start to finish.</span></p><a class="pill solid cta qpick" href="#quote" data-k="proje"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article><article class="way run" id="aylik"><span class="mono tag"><span data-l="tr">aylık_</span><span data-l="en">monthly_</span></span><h3><span data-l="tr">yönetiriz.</span><span data-l="en">run it.</span></h3><p class="sub"><span data-l="tr">Sosyal medya, SEO, reklam. Her ay, sürekli.</span><span data-l="en">Social, SEO, ads. Every month, ongoing.</span></p><a class="pill solid cta qpick" href="#quote" data-k="aylik"><span data-l="tr">Teklif al</span><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a></article></div><p class="flow-n"><b><span data-l="tr">Emin değil misiniz?</span><span data-l="en">Not sure?</span></b> <span data-l="tr">İlk görüşmede birlikte seçeriz.</span><span data-l="en">We’ll choose together on the first call.</span></p></section>
 </main>
 <footer>
@@ -355,8 +467,7 @@ window.addEventListener('resize',function(){close(false)});
 var lb=document.getElementById('lang');if(lb)lb.addEventListener('click',function(){close(false)});
 })()</script>
 <script>(function(){
-var f=document.getElementById('ask');if(!f)return;var EP='https://script.google.com/macros/s/AKfycbye0Zpe5Z7f54lfUKxkFFnsA2PIFEA-GQOV9FIqgngpYXXlDANsNLnZMUmUfoxh_6Jwfw/exec';
-var root=document.documentElement,need=f.need,em=f.email,meas=f.querySelector('.ask-m'),ul=document.getElementById('gsvc'),gt=document.getElementById('gtext'),gf=document.getElementById('gfix'),gs=document.getElementById('gsug'),sh=document.getElementById('sheet');
+var f=document.querySelector('.qf');if(!f)return;var root=document.documentElement;
 function L(){return root.classList.contains('en')?'en':'tr'}
 /* --- text helpers: Turkish-aware, accent-free, typo-tolerant --- */
 var FOLD={'ı':'i','ş':'s','ğ':'g','ü':'u','ö':'o','ç':'c','â':'a','î':'i','û':'u','̇':''};
@@ -385,75 +496,109 @@ var S=[
 var TY={m:['aylik','^aylig','=run','^running','^surekli','^duzenli','^yonet','manage','monthly','ongoing','retainer','heray','everymonth'],
  p:['^yeni','sifirdan','^kurul','^kurmak','^kuralim','tasarla','^yenile','=build','=new','redesign','create','design','lansman','launch'],
  a:['analiz','^incele','audit','review','degerlendir','=neden','=why','^olcum','kontrol','=check','sorun','problem','^dustu']};
-/* chips */
-S.forEach(function(s){var li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.setAttribute('data-k',s.k);li.appendChild(bt);ul.appendChild(li);s.el=bt;
- bt.addEventListener('click',function(){if(bt.classList.contains('on'))return;var a=s.add[L()],v=need.value.replace(/[\s,]+$/,'');need.value=v?v+', '+a:a.charAt(0).toUpperCase()+a.slice(1);
-  need.dispatchEvent(new Event('input'));need.focus();need.setSelectionRange(need.value.length,need.value.length)})});
-function labels(){S.forEach(function(s){s.el.textContent=s.c[L()]})}
-/* guess */
-var cur={svc:[],ty:[],fix:[]};
-var ALL=[];function guess(){var v=need.value,l=L(),tk=toks(v),fix=[],found=[];if(!ALL.length){S.forEach(function(s){ALL=ALL.concat(s.st)});ALL=ALL.concat(TY.m,TY.p,TY.a)}
- tk.forEach(function(x){x.ex=ALL.some(function(st){return hit(x.f,st)===0})});
- S.forEach(function(s){var i=scan(tk,s.st,fix,DISP);if(i>=0)found.push([i,s])});found.sort(function(a,b){return a[0]-b[0]});var hits=found.map(function(x){return x[1]});
- var m=scan(tk,TY.m,fix,DISP)>=0,p=scan(tk,TY.p,fix,DISP)>=0,a=scan(tk,TY.a,fix,DISP)>=0,ty=[];
- if(m)ty=p?['p','m']:['m'];else if(a&&!p)ty=['a'];else if(p)ty=['p'];else if(f.dataset.pick)ty=[f.dataset.pick];
- else if(hits.length){var hp=hits.some(function(s){return s.t==='p'}),hm=hits.some(function(s){return s.t==='m'});ty=hp&&hm?['p','m']:hp?['p']:['m']}
- S.forEach(function(s){var on=hits.indexOf(s)>=0;if(on!==s.el.classList.contains('on'))s.el.classList.toggle('on',on);s.el.setAttribute('aria-pressed',on)});
- gf.innerHTML=fix.length?(l==='tr'?'düzelttik_ ':'fixed_ ')+fix.slice(0,3).map(function(z){return '<s>'+esc(z[0])+'</s> → <b>'+esc(z[1])+'</b>'}).join(' · '):'';
- var n=hits.slice(0,2).map(function(s){return s.n[l]}).join(l==='tr'?' ve ':' and '),tx;
- if(!v.trim())tx=l==='tr'?'Yazın ya da seçin; ne istediğinizi tahmin ediyoruz.':'Type or tap; we’ll guess what you need.';
- else if(!hits.length&&!ty.length)tx=l==='tr'?'Biraz daha anlatın, tahmin edelim.':'Tell us a bit more and we’ll guess.';
- else{var r={tr:{'p':'<b>Proje</b> olarak yaparız.','m':'<b>Her ay</b> biz yönetiriz.','p,m':'Önce <b>proje</b>, sonra <b>aylık</b> yönetim.','a':'Önce <b>ücretsiz ön analizle</b> bakalım.'},
-  en:{'p':'We’d do it as a <b>project</b>.','m':'We’d <b>run it every month</b>.','p,m':'A <b>project</b> first, then <b>monthly</b> work.','a':'Let’s start with a <b>free first look</b>.'}}[l][ty.join()]||'';
-  tx=(n?(l==='tr'?'Sanki <b>'+n+'</b> istiyorsunuz. ':'Sounds like you need <b>'+n+'</b>. '):'')+r}
- gt.innerHTML=tx;
- document.querySelectorAll('.way').forEach(function(x){x.classList.remove('hint')});
- ty.forEach(function(t){var el=document.getElementById({p:'proje',m:'aylik',a:'analiz'}[t]);if(el)el.classList.add('hint')});
- cur={svc:hits.map(function(s){return s.c.en}),ty:ty.map(function(t){return{p:'project',m:'monthly',a:'first look'}[t]}),fix:fix.map(function(z){return z[0]+'→'+z[1]})};
- if(v.trim().length>=3)f.classList.add('open');row()}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* email: autosize, typo suggestion, site from domain */
-var DOM=['gmail.com','hotmail.com','outlook.com','yahoo.com','icloud.com','yandex.com','live.com','msn.com','hotmail.com.tr','windowslive.com','protonmail.com'],
- FREE=/^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|yandex|proton|protonmail|aol|mail|gmx|windowslive)\./i,EM=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-function w(i){meas.textContent=i.value||i.placeholder;i.style.width=Math.ceil(meas.getBoundingClientRect().width+6)+'px'}
-function sug(){var v=em.value.trim(),at=v.lastIndexOf('@');gs.innerHTML='';if(at<1)return;var d=v.slice(at+1).toLowerCase(),fix=null;
- if(!d)return;var t=d.replace(/\.(con|cmo|cm|ocm|vom|xom|comm)$/,'.com');if(t!==d&&DOM.indexOf(t)>=0)fix=t;
- if(!fix&&DOM.indexOf(d)<0){var best=9;DOM.forEach(function(k){var x=dist(d,k);if(x<best){best=x;if(x<=2)fix=k}});if(best===0)fix=null}
- if(!fix&&/\.(con|cmo|cm|ocm|vom|xom)$/.test(d))fix=d.replace(/\.[a-z]+$/,'.com');
- if(fix&&fix!==d){var full=v.slice(0,at+1)+fix;gs.innerHTML=(L()==='tr'?'bunu mu demek istediniz? ':'did you mean ')+'<button type="button">'+esc(full)+'</button>';
-  gs.querySelector('button').onclick=function(){em.value=full;em.dispatchEvent(new Event('input'));em.focus()}}}
-function site(){if(gs.textContent)return '';var m=em.value.trim().match(/@([^\s@]+\.[a-z]{2,})$/i);return m&&!FREE.test(m[1])?m[1].toLowerCase():''}
-em.addEventListener('input',function(){w(em);em.classList.remove('err');sug();row()});
-function grow(){need.style.height='auto';need.style.height=need.scrollHeight+'px'}
-need.addEventListener('input',function(){need.classList.remove('err');grow();guess()});
-need.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(need.value.trim().length>=3){f.classList.add('open');setTimeout(function(){em.focus()},60)}}});
-/* sheet preview (mock only) */
-function row(){if(!sh)return;var d=new Date(),p=function(x){return(x<10?'0':'')+x},v={t:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),
- email:em.value.trim(),site:site(),need:need.value,svc:cur.svc.join(', '),type:cur.ty.join(' → '),fix:cur.fix.join(', '),lang:L()};
- sh.querySelectorAll('[data-c]').forEach(function(td){td.textContent=v[td.getAttribute('data-c')]})}
-/* typewriter examples in the empty field */
-var EX={tr:['yeni bir web sitesi','her ay Instagram ve reklam','logomuzu yenilemek','ChatGPT’de görünmek','yeni müşteri bulmak'],en:['a new website','someone to run our Instagram','a new logo','to show up in ChatGPT','new leads']},ei=0,ci=0,del=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function tick(){var list=EX[L()],s=list[ei%list.length];if(still){need.placeholder=s+'_';return}
- if(need.value){setTimeout(tick,500);return}
- if(!del){ci++;if(ci>s.length){del=true;setTimeout(tick,1500);return}}else{ci--;if(ci<0){ci=0;del=false;ei++}}
- need.placeholder=s.slice(0,ci)+'_';setTimeout(tick,del?26:58)}
-/* submit */
+
+var say=f.querySelector('.say'),inp=say.querySelector('input'),ph=say.querySelector('.ph'),fix=f.querySelector('.fix'),pair=f.querySelector('.pair'),
+ em=f.querySelector('.em input'),emh=f.querySelector('.emh'),site=f.querySelector('.site'),siteIn=site.querySelector('input'),send=f.querySelector('.send'),
+ brief=f.querySelector('.brief'),bt=f.querySelector('.bt');
+var T={};f.querySelectorAll('.tile').forEach(function(t){T[t.dataset.k]=t});
+var G={};f.querySelectorAll('.sg').forEach(function(g){G[g.dataset.t]=g});
+var NM={web:['web sitesi','a website'],identity:['logo & kimlik','a logo & identity'],social:['sosyal medya','social media'],seo:['SEO/GEO','SEO/GEO'],ads:['reklam','ads'],lead:['yeni müşteri','new leads'],strategy:['strateji','a strategy']};
+var TN={p:['bir kez, proje olarak','once, as a project'],m:['her ay, sürekli','every month, ongoing'],a:['önce bir ön analizle','with a first look']};
+var MONTHLY={social:1,seo:1,ads:1,lead:1};
+var PAIR={web:['seo','Web sitesi isteyenlerin çoğu SEO/GEO da istiyor.','Most people who want a site also want SEO/GEO.'],
+ ads:['lead','Reklam, iyi bir landing ile müşteriye döner.','Ads turn into clients with a good landing page.'],
+ identity:['strategy','Yeni logo, önce net bir cümleyle daha iyi oturur.','A new logo lands better with one clear sentence first.'],
+ social:['ads','Postların daha çok kişiye ulaşması için küçük bir reklam bütçesi.','A small ad budget gets your posts further.'],
+ strategy:['identity','Strateji çoğu zaman yeni bir görünüşle tamamlanır.','Strategy usually ends in a new look.'],
+ lead:['ads','Yeni müşteri için en hızlı yol reklam.','Ads are the fastest way to new leads.'],
+ seo:['web','SEO/GEO için sitenin sağlam olması gerek.','SEO/GEO needs a solid site underneath.']};
+var lastFix=[],man={},manOff={},guess={},tyMan=null,tyGuess=null,dismissed={};
+function sel(){return Object.keys(T).filter(function(k){return T[k].getAttribute('aria-pressed')==='true'})}
+function join(a){var e=L()==='en',w=e?' and ':' ve ';return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+w+a[a.length-1]}
+function setTile(k,on,g){var t=T[k],was=t.getAttribute('aria-pressed')==='true';t.setAttribute('aria-pressed',on);t.classList.toggle('g',!!(on&&g));if(on&&!was){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}}
+function ty(){return tyMan||tyGuess}
+function paintTy(){var c=ty();Object.keys(G).forEach(function(k){G[k].setAttribute('aria-checked',k===c);G[k].classList.toggle('g',!tyMan&&k===tyGuess)})}
+/* --- read the sentence --- */
+function read(){var v=inp.value,tk=toks(v),fixes=[],hitK={};
+ S.forEach(function(s){if(scan(tk,s.st,fixes,DISP)>=0)hitK[s.k]=1});
+ var tg=null;['m','p','a'].forEach(function(k){if(!tg&&scan(tk,TY[k],fixes,DISP)>=0)tg=k});
+ Object.keys(T).forEach(function(k){var want=(hitK[k]&&!manOff[k])||man[k];guess[k]=!!hitK[k];setTile(k,!!want,hitK[k]&&!man[k])});
+ if(tg)tyGuess=tg;else{var s=sel();tyGuess=s.length?(s.every(function(k){return MONTHLY[k]})?'m':(s.some(function(k){return MONTHLY[k]})?null:'p')):null}
+ lastFix=fixes;fix.innerHTML=fixes.length?(L()==='en'?'fixed: ':'düzelttik: ')+fixes.slice(0,3).map(function(z){return '<s>'+z[0]+'</s> → <b>'+z[1]+'</b>'}).join(' · '):'';
+ paintTy();upd()}
+var tmr;inp.addEventListener('input',function(){say.classList.toggle('typed',!!inp.value);say.classList.add('busy');clearTimeout(tmr);tmr=setTimeout(function(){say.classList.remove('busy');read()},420)});
+f.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){var k=t.dataset.k,on=t.getAttribute('aria-pressed')!=='true';man[k]=on;manOff[k]=!on;setTile(k,on,false);
+ if(!tyMan){var s=sel();tyGuess=s.length?(s.every(function(x){return MONTHLY[x]})?'m':(s.some(function(x){return MONTHLY[x]})?tyGuess:'p')):null;paintTy()}upd()}});
+f.querySelectorAll('.sg').forEach(function(g){g.onclick=function(){tyMan=g.dataset.t;paintTy();upd()}});
+/* --- smart pairing --- */
+function doPair(){var s=sel(),e=L()==='en'?2:1,p=null;Object.keys(T).forEach(function(k){T[k].classList.remove('sugg')});
+ for(var i=s.length-1;i>=0;i--){var P=PAIR[s[i]];if(P&&s.indexOf(P[0])<0&&!dismissed[P[0]]){p=P;break}}
+ if(!p||s.length>=4){pair.classList.remove('on');return}
+ T[p[0]].classList.add('sugg');
+ pair.innerHTML=p[e]+'<button type="button" data-add="'+p[0]+'">+ '+NM[p[0]][e-1].replace(/^a /,'')+(L()==='en'?' too?':' de ekleyelim mi?')+'</button><button type="button" data-no="'+p[0]+'" style="color:var(--muted);font-weight:400">'+(L()==='en'?'no':'hayır')+'</button>';
+ pair.classList.add('on')}
+pair.addEventListener('click',function(ev){var a=ev.target.dataset.add,n=ev.target.dataset.no;if(a){man[a]=true;manOff[a]=false;setTile(a,true,false);upd()}if(n){dismissed[n]=1;upd()}});
+/* --- email: complete the domain after @ --- */
+var AC=['gmail.com','hotmail.com','outlook.com','icloud.com','yahoo.com','hotmail.com.tr','yandex.com','live.com'],acs=f.querySelector('.acs'),gh=f.querySelector('.ghost'),acList=[];
+function ac(){var v=em.value,at=v.indexOf('@');acList=[];acs.innerHTML='';gh.firstChild.textContent='';gh.lastChild.textContent='';
+ if(at<1||v.indexOf('@',at+1)>=0||/\s/.test(v))return;var d=v.slice(at+1).toLowerCase();
+ acList=AC.filter(function(x){return x.indexOf(d)===0&&x!==d}).slice(0,4);if(!acList.length)return;
+ if(d&&document.activeElement===em&&em.selectionStart===v.length){gh.firstChild.textContent=v;gh.lastChild.textContent=acList[0].slice(d.length)}
+ acs.innerHTML=acList.map(function(x,i){return '<button type="button" class="'+(i===0&&d?'on':'')+'" data-d="'+x+'">@'+x+'</button>'}).join('')}
+function take(x){em.value=em.value.slice(0,em.value.indexOf('@')+1)+x;em.dispatchEvent(new Event('input'));em.focus();em.setSelectionRange(em.value.length,em.value.length)}
+acs.addEventListener('mousedown',function(e){e.preventDefault()});
+acs.addEventListener('click',function(e){var d=e.target.dataset.d;if(d)take(d)});
+em.addEventListener('keydown',function(e){if(!acList.length||!gh.lastChild.textContent)return;if(e.key==='Tab'||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();take(acList[0])}});
+em.addEventListener('blur',function(){gh.firstChild.textContent='';gh.lastChild.textContent=''});
+em.addEventListener('focus',ac);
+/* --- email: read the domain --- */
+var FREE=['gmail.com','hotmail.com','outlook.com','yahoo.com','icloud.com','yandex.com','live.com','msn.com','me.com','proton.me','protonmail.com','hotmail.com.tr','windowslive.com'];
+var EM=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,domTip=null;
+function readEmail(){var v=em.value.trim(),at=v.split('@')[1]||'',e=L()==='en';domTip=null;emh.innerHTML='';site.hidden=true;
+ if(!at||at.indexOf('.')<0)return;var d=at.toLowerCase();
+ var close=FREE.filter(function(x){return x!==d&&dist(d,x)<=2&&Math.abs(d.length-x.length)<=2})[0];
+ if(close&&FREE.indexOf(d)<0&&!AC.some(function(x){return x.indexOf(d)===0})){domTip=close;emh.innerHTML=(e?'Did you mean ':'')+'<button type="button" class="dfix">'+v.split('@')[0]+'@'+close+'</button>'+(e?'?':' mi?');return}
+ if(FREE.indexOf(d)>=0){if(EM.test(v)){site.hidden=false;emh.textContent=e?'Got a site? We will look at it before we write.':'Siteniz varsa yazın, yazmadan önce bakalım.'}return}
+ if(EM.test(v))emh.innerHTML=e?'We will look at <b>'+d+'</b> before we write back.':'<b>'+d+'</b> sitenize yazmadan önce bakacağız.'}
+emh.addEventListener('click',function(ev){if(ev.target.classList.contains('dfix')){em.value=ev.target.textContent;readEmail();upd()}});
+em.addEventListener('input',function(){em.classList.remove('err');ac();readEmail();upd()});siteIn.addEventListener('input',upd);
+/* --- the brief, written as you go --- */
+var lastB='',btT;
+function sentence(){var e=L()==='en'?1:0,s=sel(),n=s.map(function(k){return NM[k][e]}),c=ty();if(!s.length)return '';
+ var d=(em.value.split('@')[1]||'').toLowerCase(),own=EM.test(em.value.trim())&&FREE.indexOf(d)<0?d:(siteIn.value.trim()||'');
+ if(e)return 'You need <b>'+join(n)+'</b>'+(c?', <b>'+TN[c][1]+'</b>':'')+'. '+(own?'We start by looking at <b>'+own+'</b>, free, and send a quote.':'We start with a free first look and send a quote.');
+ return '<b>'+join(n)+'</b> için'+(c?' <b>'+TN[c][0]+'</b>':'')+' çalışmak istiyorsunuz. '+(own?'Önce <b>'+own+'</b> sitenize ücretsiz bakıp teklif gönderiyoruz.':'Ücretsiz bir ön analizle başlayıp teklif gönderiyoruz.')}
+function typeB(h){if(h===lastB)return;clearTimeout(btT);lastB=h;if(!h){brief.classList.remove('on');bt.innerHTML='';return}
+ brief.classList.add('on');var plain=h.replace(/<[^>]+>/g,''),i=0;bt.classList.add('typing');
+ (function step(){i=Math.min(plain.length,i+3);var n=0,out=h.replace(/(<[^>]+>)|([^<]+)/g,function(m,tag,txt){if(tag)return tag;var r=txt.slice(0,Math.max(0,i-n));n+=txt.length;return r});
+  bt.innerHTML=out;if(i<plain.length)btT=setTimeout(step,16);else bt.classList.remove('typing')})()}
+function upd(){send.disabled=!((sel().length||inp.value.trim().length>=3)&&EM.test(em.value.trim())&&!domTip);doPair();typeB(sentence())}
+/* --- placeholder that types example asks --- */
+var EX={tr:['Instagram’ı her ay yönetecek biri lazım…','yeni bir site ve logo…','ChatGPT’de çıkmak istiyoruz…','reklam veriyoruz ama müşteri gelmiyor…'],
+ en:['someone to run our Instagram every month…','a new site and a logo…','we want to show up in ChatGPT…','we run ads but get no clients…']},ei=0,ci=0,del=false;
+(function loop(){var a=EX[L()][ei%EX[L()].length];if(!del){ci++;if(ci>a.length){del=true;return setTimeout(loop,1600)}}else{ci-=2;if(ci<=0){ci=0;del=false;ei++}}
+ ph.textContent=a.slice(0,ci);setTimeout(loop,del?18:42)})();
+/* --- came from a service page: ?s=identity --- */
+function arrive(k){if(!T[k])return;man[k]=true;setTile(k,true,false);T[k].classList.add('g');
+ var gb=T[k].querySelector('.gb');gb.innerHTML=gb.innerHTML.replace(/tahmin|guess/g,function(m){return m==='guess'?'from page':'sayfadan'});
+ if(!MONTHLY[k]&&!tyMan){tyGuess='p';paintTy()}upd()}
+var q=new URLSearchParams(location.search);if(q.get('s'))arrive(q.get('s'));
 f.addEventListener('submit',function(e){e.preventDefault();if(f.company_fax.value)return;
- var okN=need.value.trim().length>=3,okE=EM.test(em.value.trim());need.classList.toggle('err',!okN);em.classList.toggle('err',!okE);
- if(!okN){need.focus();return}if(!okE){f.classList.add('open');em.focus();return}
- var btn=f.querySelector('button[type=submit]');if(btn.disabled)return;btn.disabled=true;btn.classList.add('busy');
- var data={need:need.value.trim(),email:em.value.trim(),site:site(),svc:cur.svc.join(', '),type:cur.ty.join(' → '),fix:cur.fix.join(', '),lang:L(),page:location.pathname,company_fax:f.company_fax.value};
- var ok=function(){f.querySelectorAll('.okmail').forEach(function(x){x.textContent=data.email});f.classList.add('done');btn.disabled=false;btn.classList.remove('busy')};
- if(!EP){ok();return}
- /* Google Apps Script web app: adds a row to "Net Ideas — Form talepleri" and emails aslanoral@gmail.com */
- fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(ok,function(){btn.disabled=false;btn.classList.remove('busy');
-  gt.innerHTML=L()==='tr'?'Gönderilemedi. Lütfen <b>hello@netideas.studio</b> adresine yazın.':'Could not send. Please write to <b>hello@netideas.studio</b>.'})});
-document.getElementById('again').addEventListener('click',function(){f.reset();f.classList.remove('done','open');w(em);grow();guess();need.focus()});
-function lang(){labels();f.querySelectorAll('[data-ph-tr]').forEach(function(i){i.placeholder=i.getAttribute('data-ph-'+L())});w(em);ci=0;del=false;guess();sug()}
-new MutationObserver(lang).observe(root,{attributes:true,attributeFilter:['class']});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){w(em);grow()});window.addEventListener('resize',function(){w(em);grow()});
-document.querySelectorAll('.qpick').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();f.dataset.pick={analiz:'a',proje:'p',aylik:'m'}[b.getAttribute('data-k')];f.classList.remove('done');document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){need.focus({preventScroll:true})},450);guess()})});
-lang();tick();
+ if(!EM.test(em.value.trim())){em.classList.add('err');em.focus();return}if(send.disabled)return;
+ var brf=sentence().replace(/<[^>]+>/g,''),d=(em.value.split('@')[1]||'').toLowerCase(),t=inp.value.trim();
+ var data={need:(t?t+' — ':'')+brf,email:em.value.trim(),site:(FREE.indexOf(d)<0?d:siteIn.value.trim()),
+  svc:sel().map(function(k){return NM[k][1].replace(/^an? /,'')}).join(', '),type:ty()?{p:'project',m:'monthly',a:'first look'}[ty()]:'',
+  fix:lastFix.map(function(z){return z[0]+'→'+z[1]}).join(', '),lang:L(),page:location.pathname+location.search,company_fax:''};
+ send.disabled=true;
+ var ok=function(){f.querySelector('.okp').innerHTML=sentence()+' '+(L()==='en'?'We will write to <b>'+data.email+'</b>.':'<b>'+data.email+'</b> adresine yazacağız.');f.classList.add('done');
+  document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'center'})};
+ /* Google Apps Script web app: adds a row to "Net Ideas — Form talepleri" and emails Aslan */
+ fetch('https://script.google.com/macros/s/AKfycbye0Zpe5Z7f54lfUKxkFFnsA2PIFEA-GQOV9FIqgngpYXXlDANsNLnZMUmUfoxh_6Jwfw/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).then(ok,function(){send.disabled=false;
+  emh.innerHTML=L()==='en'?'Could not send. Please write to <b>hello@netideas.studio</b>.':'Gönderilemedi. Lütfen <b>hello@netideas.studio</b> adresine yazın.'})});
+document.querySelectorAll('.qpick').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();tyMan={analiz:'a',proje:'p',aylik:'m'}[x.getAttribute('data-k')];paintTy();upd();
+ document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){inp.focus({preventScroll:true})},450)})});
+new MutationObserver(function(){read();readEmail()}).observe(root,{attributes:true,attributeFilter:['class']});
+
 })()</script>
 </body>
 </html>
