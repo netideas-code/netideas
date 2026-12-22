@@ -4,7 +4,7 @@ var sec=document.getElementById('what'),h2=sec.querySelector('.we'),ul=sec.query
 var sp=document.createElement('div');sp.className='fxsp';h2.after(sp);
 var lay=document.createElement('div');lay.className='fxl';lay.setAttribute('aria-hidden','true');sec.appendChild(lay);
 var NS='http://www.w3.org/2000/svg',OUT='cubic-bezier(.16,1,.3,1)',INOUT='cubic-bezier(.65,0,.35,1)',BACK='cubic-bezier(.34,1.56,.64,1)';
-var PHONE=false,BASE='stage/';
+var PHONE=true,BASE='stage/';
 var cur=-1,root=null,timers=[],raf=0,R={},side=true;
 var tr=function(a,b){return document.documentElement.classList.contains('en')?b:a};
 function E(cls,css,html,par,tag){var e=document.createElement(tag||'div');if(cls)e.className=cls;if(css)e.style.cssText=css;if(html!=null)e.innerHTML=html;if(par)par.appendChild(e);return e}
