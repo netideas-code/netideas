@@ -166,6 +166,37 @@
   .pill .ar svg{width:17px;height:17px}
   .pill.solid .ar{background:rgba(0,0,0,.14)}
   @media (prefers-reduced-motion:reduce){.ar svg{transition:none}}
+
+  #what{position:relative}
+  .services li.fx a .w .a{opacity:0}.services li.fx a .w .b{opacity:1}
+  .fxl{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .fxr{position:absolute;inset:0}
+  .fxs{position:absolute;width:560px;height:420px;transform-origin:0 0;font-family:"Inter Tight",sans-serif;color:#111;letter-spacing:-.01em}
+  .fxs>svg{position:absolute;inset:0}
+  .fxsp{height:clamp(200px,60vw,360px);margin:2px 0 14px}
+  .fxd{position:absolute;background:#0B3BFF;z-index:4}
+  .ln{position:absolute;inset:0;overflow:visible}
+  .dt{position:absolute;width:12px;height:12px;border-radius:50%;background:#111}
+  .ml{position:absolute;font:500 17px/1 "JetBrains Mono",monospace;letter-spacing:0}.ml.bl{color:#0B3BFF}
+  .sh{position:absolute;left:0;top:0;width:560px;height:420px;max-width:none}
+  .ph0{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tl{position:absolute;border-radius:20px;overflow:hidden}
+  .wp{background:#ddd center/cover;border-radius:14px;overflow:hidden;position:relative}
+  .bw{position:absolute;width:440px;height:320px;border-radius:16px;background:#fff;box-shadow:0 24px 60px rgba(17,17,17,.14),0 0 0 1px rgba(17,17,17,.06);overflow:hidden}
+  .bd{position:absolute;top:14px;width:10px;height:10px;border-radius:50%;background:#D9D9D5}.bk{position:absolute;border-radius:7px}
+  .sb{position:absolute;width:440px;height:52px;border-radius:26px;box-shadow:0 8px 28px rgba(17,17,17,.12),0 0 0 1px rgba(17,17,17,.06);background:#fff;padding:0 24px;font-size:20px;font-weight:500;line-height:52px}
+  .rs{position:absolute;width:440px;height:64px;border-radius:14px;background:#F1F1EE}.rs b{position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:9px;background:#D3D3CE}.rs i{position:absolute;left:66px;top:17px;height:11px;width:210px;border-radius:6px;background:#CDCDC8}.rs i+i{top:37px;width:300px;height:8px;background:#DDDDD8}
+  .rs.me{background:#0B3BFF;z-index:3}.rs.me b{background:#fff}.rs.me i{background:#fff}.rs.me i+i{background:rgba(255,255,255,.55)}
+  .rn{position:absolute;font:500 20px/1 "JetBrains Mono",monospace;color:#8b8b86}
+  .ht{position:absolute;width:98px;height:98px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.3))}.ht svg{width:100%;fill:#fff}
+  .lk{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:18px;background:#FF3040;color:#fff;box-shadow:0 14px 30px rgba(255,48,64,.32);transform-origin:50% 100%}.lk svg{width:27px;height:27px;fill:#fff}.lk b{font-size:25px;font-weight:700;line-height:1;letter-spacing:-.02em;min-width:1.15em}
+  .lk::after{content:"";position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;background:#FF3040;border-radius:4px;rotate:45deg}
+  .em,.eh{position:absolute;line-height:1;z-index:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.eh{width:34px;height:34px}.eh svg{width:100%;fill:#FF3040;filter:drop-shadow(0 5px 8px rgba(255,48,64,.25))}
+  .oi{position:absolute;left:0;top:0;max-width:none;height:auto;filter:drop-shadow(0 10px 12px rgba(17,17,17,.16))}
+  .ch{position:absolute;max-width:410px;padding:18px 24px;border-radius:26px 26px 26px 8px;background:#F1F1EE;font-size:25px;line-height:1.36;font-weight:500}.ch.me{border-radius:26px 26px 8px 26px;background:#111;color:#fff;min-height:70px;min-width:50px}
+  .hl{background:linear-gradient(#0B3BFF,#0B3BFF) 0 0/0 100% no-repeat;padding:1px 9px 3px;border-radius:5px;white-space:nowrap;margin-left:-2px}
+  .nt{position:absolute;width:330px;height:80px;border-radius:18px;background:#fff;box-shadow:0 12px 34px rgba(17,17,17,.13),0 0 0 1px rgba(17,17,17,.05);padding:15px 20px;box-sizing:border-box}.nt b{display:block;font:500 14px/1 "JetBrains Mono",monospace;color:#6b6b67}.nt u{text-decoration:none;color:#0B3BFF}.nt span{display:block;margin-top:9px;font-size:22px;font-weight:600;line-height:1.1}
+  .fxsp{touch-action:pan-y;cursor:grab;position:relative;z-index:4}
 </style>
 </head>
 <body>
@@ -367,5 +398,6 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
 })();
 </script>
+<script src="stage/stage.js?v=1" defer></script>
 </body>
 </html>
