@@ -43,7 +43,7 @@ def seo(p,l):
     if p in SVC: g.append({"@type":"Service","name":SVC[p][l=='en'],"description":d,"url":me,"areaServed":"Worldwide","provider":{"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U}})
     if p!='index':
         g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Net Ideas","item":U+('' if l=='tr' else 'en/')},{"@type":"ListItem","position":2,"name":t.split(' | ')[0],"item":me}]})
-    o=['<!--seo-->']
+    o=['<!--seo-->','<!-- edited this page? run: python3 tools/build.py (updates /en and the sitemap) -->']
     if l=='tr':
         # visitors who read English go to /en; crawlers stay on the address they asked for
         o.append("<script>try{var s=localStorage.getItem('ni-lang');if((s==='en'||(!s&&!/^tr/i.test(navigator.language||'tr')))&&!/bot|crawl|spider|google|lighthouse|facebook|whatsapp|preview|slurp/i.test(navigator.userAgent))location.replace('/en'+location.pathname.replace(/(index)?\\.html$/,'')+location.search+location.hash)}catch(e){}</script>")
