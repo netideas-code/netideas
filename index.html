@@ -79,26 +79,31 @@
 
   /* content */
   main{padding:calc(102px + clamp(20px,3vh,40px)) var(--pad) 0}
-  .ww{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.32em;align-items:start;font-size:clamp(34px,min(6.8vw,calc((92vh - 126px) / 7.6)),150px);margin-top:0}
-  html.tr .ww{font-size:clamp(30px,min(6vw,calc((92vh - 126px) / 7.6)),136px)}
-  .we{margin:0;padding:.06em 0;font-size:1em;font-weight:700;letter-spacing:-.055em;line-height:1.04;white-space:nowrap;color:var(--ink)}
+  /* the promise, the six services with a short meaning under each, then the eyes: one centred axis, one measure (1320px), one scale */
+  :root{--g:clamp(20px,2.2vw,32px);--cw:calc((min(100vw - 2 * var(--pad) - 15px,1320px) - 2 * var(--g)) / 3);--sub:clamp(33px,calc(var(--cw) / 8),54px);--dis:calc(var(--sub) * 1.66);--txt:clamp(16px,1.3vw,19px)}
+  .ww{width:min(100%,1320px);margin:0 auto;padding-top:clamp(24px,4.5vh,52px);font-size:var(--sub);text-align:center}
+  .we{margin:0;padding:.06em 0;font-size:var(--dis);font-weight:700;letter-spacing:-.055em;line-height:1.04;white-space:nowrap;color:var(--ink)}
   .rot{display:inline-grid;vertical-align:baseline;margin-left:.16em;clip-path:inset(-.08em -.4em -.24em -.12em)}
-  .set{display:inline-grid}
+  .set{display:inline-grid;grid-template-columns:max-content}      /* as wide as its longest word, so the word before it never moves */
   .set i{grid-area:1/1;text-align:left;font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.03em;color:var(--blue);opacity:0;transform:translateY(32%);transition:opacity .4s cubic-bezier(.2,.7,.2,1) .12s,transform .55s cubic-bezier(.2,.7,.2,1) .12s}
   .set i.on{opacity:1;transform:none}
   .set i.out{opacity:0;transform:translateY(-32%);transition:opacity .18s ease-out,transform .3s ease-in}
-  .services{list-style:none;margin:0;padding:0}
-  .services a{display:flex;padding:.04em 0;text-decoration:none}
-  .services .w{display:inline-grid;font-weight:700;font-size:1em;line-height:1.04;letter-spacing:-.055em}
+  .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(26px,6.2vh,84px);list-style:none;margin:clamp(24px,6.6vh,92px) 0 0;padding:0}
+  .services li{min-width:0}
+  .services a{display:flex;flex-direction:column;align-items:center;padding:.04em 0;text-decoration:none}
+  .services .w{position:relative;display:inline-grid;white-space:nowrap;font-weight:700;font-size:1em;line-height:1.04;letter-spacing:-.055em}
   .services .w>span{grid-area:1/1}
-  .services .w>span::before{content:"";display:inline-block;width:.42em;height:.085em;margin-right:.1em;background:var(--blue);vertical-align:-.04em}
-  .services .w .b{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.035em;color:var(--blue);opacity:0}
+  .services .w>span::before{content:"";display:inline-block;width:.42em;height:.085em;margin-right:.15em;background:var(--blue);vertical-align:-.04em}
+  .services .w .b{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.035em;color:var(--blue);opacity:0;position:absolute;left:0;top:.135em}      /* laid over the name, not beside it in the measure: the blue mark stays where it is on hover */
   .services a:hover .w .a,.services a:focus-visible .w .a{opacity:0}
   .services a:hover .w .b,.services a:focus-visible .w .b{opacity:1}
-  @media (max-width:760px){.ww,html.tr .ww{grid-template-columns:1fr;justify-content:start;font-size:clamp(34px,10vw,52px)}.we{padding-bottom:.2em}}
+  .services .mean{display:block;max-width:min(17.5em,88%);margin:calc(var(--sub) * .4) auto 0;font-size:var(--txt);line-height:1.38;color:var(--muted);text-wrap:balance;transition:color .2s}
+  .services a:hover .mean,.services a:focus-visible .mean{color:var(--ink)}
+  @media (min-width:761px) and (max-width:999px){:root{--sub:clamp(36px,5.3vw,52px);--txt:17px}.services{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px;margin-top:40px}}
+  @media (max-width:760px){:root{--dis:clamp(34px,11.2vw,48px);--sub:clamp(30px,10vw,43px);--txt:clamp(15px,4.1vw,17px)}.ww{padding-top:0}.we{padding:.04em 0 0}.services{grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,3.6vh,32px);margin-top:clamp(18px,3vh,28px)}.services .mean{max-width:20em;margin-top:calc(var(--sub) * .3);line-height:1.36}}
 
   /* the eyes: a film that sits in the white of the page */
-  .seen{display:flex;justify-content:center;margin-top:clamp(120px,18vw,320px);padding-bottom:clamp(36px,5vw,88px)}
+  .seen{display:flex;justify-content:center;margin-top:clamp(44px,4vw,64px);padding-bottom:clamp(36px,5vw,88px)}
   .seen-in{width:min(1320px,100%);display:flex;flex-direction:column;align-items:center}   /* the % overlaps below are of this width */
   .seen .kick{position:relative;z-index:1;margin:0;color:var(--muted)}
   .seen .kick b{color:var(--blue);font-weight:500}
@@ -106,13 +111,13 @@
   .film{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#fff;pointer-events:none;
     -webkit-mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
-  .seen h2{position:relative;z-index:1;margin:-9.5% 0 0;max-width:13.5em;font-weight:700;font-size:clamp(30px,5.9vw,96px);line-height:1.02;letter-spacing:-.055em;text-align:center;text-wrap:balance}
+  .seen h2{position:relative;z-index:1;margin:-9.5% 0 0;max-width:13.5em;font-weight:700;font-size:var(--dis);line-height:1.02;letter-spacing:-.055em;text-align:center;text-wrap:balance}
   .seen h2 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.035em;color:var(--blue)}
-  .seen .sub{position:relative;z-index:1;margin:28px 0 0;max-width:29em;font-size:clamp(17px,1.45vw,21px);line-height:1.45;color:var(--muted);text-align:center;text-wrap:balance}
+  .seen .sub{position:relative;z-index:1;margin:28px 0 0;max-width:29em;font-size:var(--txt);line-height:1.38;color:var(--muted);text-align:center;text-wrap:balance}
   .seen .pill{position:relative;z-index:1;margin-top:36px;height:50px;padding:0 24px;font-weight:500;font-size:16px}
-  @media (max-width:760px){.seen{margin-top:112px}.eyes{width:calc(100% + 2 * var(--pad));margin-top:-4%}.seen h2{margin-top:-6%}.seen .sub{margin-top:20px}.seen .pill{margin-top:28px}}
+  @media (max-width:760px){.seen{margin-top:clamp(40px,6vh,60px)}.eyes{width:calc(100% + 2 * var(--pad));margin-top:-4%}.seen h2{margin-top:-6%}.seen .sub{margin-top:20px}.seen .pill{margin-top:28px}}
 
-  footer{padding:clamp(48px,8vw,96px) var(--pad) 40px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  footer{padding:clamp(48px,8vw,96px) max(var(--pad),calc((100% - 1320px) / 2)) 40px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
   footer .tag{font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.25}
   footer .meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted)}
   footer .meta a{text-decoration:none;border-bottom:2px solid var(--blue)}
@@ -122,7 +127,7 @@
   html.ready .rv{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 110ms)}
   a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){.rv,html.ready .rv{opacity:1;transform:none;transition:none}.set i,.services .w>span{transition:none}}
-@media (max-width:760px){.ww,html.tr .ww{font-size:clamp(30px,calc((100vw - 2 * var(--pad)) * .13),52px)}.services .w>span,.we{white-space:nowrap}}@media (max-width:700px){main{padding-top:calc(142px + 32px)}}
+@media (max-width:700px){main{padding-top:calc(142px + 32px)}}
 #what{scroll-margin-top:260px}
 
   /* nav v2: 4 items + dropdowns + mobile menu */
@@ -190,12 +195,12 @@
   <section class="ww" id="what" aria-label="Services">
     <h1 class="we rv" style="--i:1"><span data-l="en">We</span><span data-l="tr">Biz</span><span class="rot"><span class="set" data-l="en"><i class="on">handle</i><i>deliver</i><i>serve</i><i>help</i></span><span class="set" data-l="tr"><i class="on">hallederiz</i><i>sunarız</i><i>yaparız</i><i>büyütürüz</i></span></span></h1>
     <ul class="services">
-      <li class="rv" style="--i:2"><a href="brand-strategy"><span class="w"><span class="a"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span></span></a></li>
-      <li class="rv" style="--i:3"><a href="identity"><span class="w"><span class="a"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span></span></a></li>
-      <li class="rv" style="--i:4"><a href="websites"><span class="w"><span class="a"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span><span class="b" aria-hidden="true"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span></span></a></li>
-      <li class="rv" style="--i:5"><a href="social-media"><span class="w"><span class="a"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span><span class="b" aria-hidden="true"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span></span></a></li>
-      <li class="rv" style="--i:6"><a href="ai-visibility"><span class="w"><span class="a"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span><span class="b" aria-hidden="true"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span></span></a></li>
-      <li class="rv" style="--i:7"><a href="lead-generation"><span class="w"><span class="a">Lead generation</span><span class="b" aria-hidden="true">Lead generation</span></span></a></li>
+      <li class="rv" style="--i:2"><a href="brand-strategy"><span class="w"><span class="a"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span></span><span class="mean"><span data-l="tr">Sizi farklı kılan şeyi tek cümleyle söyleriz.</span><span data-l="en">What makes you different, in one sentence.</span></span></a></li>
+      <li class="rv" style="--i:3"><a href="identity"><span class="w"><span class="a"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span></span><span class="mean"><span data-l="tr">Her yerde çalışan logo ve görsel sistem.</span><span data-l="en">Logo and visual system that works everywhere.</span></span></a></li>
+      <li class="rv" style="--i:4"><a href="websites"><span class="w"><span class="a"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span><span class="b" aria-hidden="true"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span></span><span class="mean"><span data-l="tr">Google’da bulunur hâle getirdiğimiz hızlı, sade siteler.</span><span data-l="en">Fast, clean websites, found on Google.</span></span></a></li>
+      <li class="rv" style="--i:5"><a href="social-media"><span class="w"><span class="a"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span><span class="b" aria-hidden="true"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span></span><span class="mean"><span data-l="tr">İçerik fikirleri, planları ve tasarımları.</span><span data-l="en">Content ideas, plans and designs.</span></span></a></li>
+      <li class="rv" style="--i:6"><a href="ai-visibility"><span class="w"><span class="a"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span><span class="b" aria-hidden="true"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span></span><span class="mean"><span data-l="tr">AI cevaplarında markanızın adı geçsin.</span><span data-l="en">Get your brand named in AI answers.</span></span></a></li>
+      <li class="rv" style="--i:7"><a href="lead-generation"><span class="w"><span class="a">Lead generation</span><span class="b" aria-hidden="true">Lead generation</span></span><span class="mean"><span data-l="tr">Reklamları alıcılarla gerçek görüşmelere dönüştürün.</span><span data-l="en">Turn ads into real conversations with buyers.</span></span></a></li>
     </ul>
   </section>
 
