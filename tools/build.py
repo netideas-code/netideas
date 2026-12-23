@@ -32,7 +32,7 @@ M={
 'how-to-write-titles-people-click':("Tıklanan başlık nasıl yazılır? | Net Ideas","Önce konu, kısa ve somut: Google'da tıklanan sayfa başlıkları ve açıklamaları nasıl yazılır?","How to write titles people click? | Net Ideas","How to write page titles and descriptions that get clicked: the thing first, short and specific."),
 }
 SVC={'brand-strategy':('Marka stratejisi','Brand strategy'),'identity':('Marka kimliği','Brand identity'),'websites':('Web sitesi ve SEO','Websites and SEO'),'social-media':('Sosyal medya yönetimi','Social media'),'ai-visibility':('AI görünürlüğü (GEO)','AI visibility (GEO)'),'lead-generation':('Lead generation','Lead generation')}
-ORG={"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U,"logo":U+"logo-full.svg","image":U+"posts/geo-cover.jpg","email":"hello@netideas.studio","slogan":"Human ideas, net results.","address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"areaServed":"Worldwide","knowsLanguage":["tr","en"],"founder":{"@type":"Person","name":"Aslan Oral","jobTitle":"Founder"},"sameAs":["https://www.linkedin.com/company/netideas"]}
+ORG={"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U,"logo":U+"logo-full.svg","image":U+"posts/geo-cover.jpg","email":"hello@netideas.studio","telephone":"+905302325643","slogan":"Human ideas, net results.","address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"areaServed":"Worldwide","knowsLanguage":["tr","en"],"founder":{"@type":"Person","name":"Aslan Oral","jobTitle":"Founder"},"sameAs":["https://www.linkedin.com/company/netideas"]}
 if not os.path.exists(R+'/posts/geo-cover.jpg'): ORG.pop('image')
 path=lambda p:'' if p=='index' else p
 def seo(p,l):
