@@ -14,3 +14,7 @@ Metinler `index.html` içinde `<span lang="tr">` ve `<span lang="en">` olarak ik
 ## Kendi alan adını bağlamak
 Repo Settings → Pages → Custom domain alanına alan adını yaz, sonra GoDaddy DNS'te
 `www` için `AslanKral101.github.io` adresine bir CNAME kaydı ekle.
+
+## Editing
+
+Edit the .html files in the root (both languages live there). Then run `python3 tools/build.py` and commit everything. It rebuilds `en/`, `sitemap.xml`, `robots.txt` and the titles between `<!--seo-->` tags. Never edit `en/` by hand. A new page needs a line in `M` inside `tools/build.py`.
