@@ -75,6 +75,7 @@ def en(s,p):
     s=put(s,p,'en');s=strip(s,'tr')
     s=re.sub(r'<html[^>]*>',lambda m:re.sub(r'lang="tr"','lang="en"',re.sub(r'(class="[^"]*)\btr\b',r'\1en',m[0])),s,count=1)
     s=re.sub(r"""(["'(])((?:work|posts|stage)/|(?:favicon|logo|logo-full)\.svg|eyes-|ideas-(?:720|1440))""",r'\1/\2',s)
+    s=s.replace('loading="lazy" data-en','fetchpriority="high"')      # pictures of the English words
     return re.sub(r'(<button[^>]*id="lang"[^>]*>)EN(</button>)',r'\1TR\2',s)
 os.makedirs(R+'/en',exist_ok=True)
 for f in glob.glob(R+'/en/*.html'): os.remove(f)

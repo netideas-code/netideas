@@ -94,9 +94,6 @@
   .services .w{position:relative;display:inline-grid;white-space:nowrap;font-weight:700;font-size:1em;line-height:1.04;letter-spacing:-.055em}
   .services .w>span{grid-area:1/1}
   .services .w>span::before{content:"";display:inline-block;width:.42em;height:.085em;margin-right:.15em;background:var(--blue);vertical-align:-.04em}
-  .services .w .b{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.035em;color:var(--blue);opacity:0;position:absolute;left:0;top:.135em}      /* laid over the name, not beside it in the measure: the blue mark stays where it is on hover */
-  .services a:hover .w .a,.services a:focus-visible .w .a{opacity:0}
-  .services a:hover .w .b,.services a:focus-visible .w .b{opacity:1}
   .services .mean{display:block;max-width:min(17.5em,88%);margin:calc(var(--sub) * .4) auto 0;font-size:var(--txt);line-height:1.38;color:var(--muted);text-wrap:balance;transition:color .2s}
   .services a:hover .mean,.services a:focus-visible .mean{color:var(--ink)}
   @media (min-width:761px) and (max-width:999px){:root{--sub:clamp(36px,5.3vw,52px);--txt:17px}.services{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px;margin-top:40px}}
@@ -185,6 +182,23 @@
   .pill .ar svg{width:17px;height:17px}
   .pill.solid .ar{background:rgba(0,0,0,.14)}
   @media (prefers-reduced-motion:reduce){.ar svg{transition:none}}
+
+  /* the 3D service words: a picture of each is there from the first paint (words/*.webp); words/w3d.js takes over from it, word by word.
+     The text stays in the page, unseen, for readers and search engines */
+  .ww{position:relative}
+  .w3c{position:absolute;z-index:4;display:block;pointer-events:none}
+  .services .w3{display:inline-block;width:calc(var(--w) * 1em);font-size:1.12em;line-height:0;text-align:left;color:transparent;-webkit-user-select:none;user-select:none}
+  .w3 b{position:relative;display:inline-block;width:0;height:0;transition:opacity .22s linear}
+  .w3 img{position:absolute;max-width:none;height:auto;pointer-events:none}
+  .w3.x b{opacity:0}
+  .w3.np:not(.x){color:inherit}.w3.np b{display:none}      /* a picture that did not come: the word itself */
+  .services li:nth-child(4) .w3,.services li:nth-child(6) .w3{margin-right:.1em}
+  .services li:nth-child(1) .w3{margin-right:.03em}
+  .services li:nth-child(2) .w3{margin-left:.29em;margin-right:.245em}      /* a road runs round the name */
+  .services li:nth-child(3) .w3{margin-left:.1em}
+  @media (min-width:761px){.services .mean{margin-top:calc(var(--sub) * .4 + 7px)}}
+  @media (max-width:760px){.services .w3{font-size:1.08em}.services li:nth-child(2) .mean,.services li:nth-child(5) .mean{margin-top:calc(var(--sub) * .3 + 9px)}.services li:nth-child(6){margin-top:.3em}}
+  @media (prefers-reduced-motion:reduce){.w3 b{transition:none}}
 </style>
 <style>.mfoot{display:flex;gap:10px;flex-wrap:wrap}</style>
 </head>
@@ -195,12 +209,12 @@
   <section class="ww" id="what" aria-label="Services">
     <h1 class="we rv" style="--i:1"><span data-l="en">We</span><span data-l="tr">Biz</span><span class="rot"><span class="set" data-l="en"><i class="on">handle</i><i>deliver</i><i>serve</i><i>help</i></span><span class="set" data-l="tr"><i class="on">hallederiz</i><i>sunarız</i><i>yaparız</i><i>büyütürüz</i></span></span></h1>
     <ul class="services">
-      <li class="rv" style="--i:2"><a href="brand-strategy"><span class="w"><span class="a"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka stratejisi</span><span data-l="en">Brand strategy</span></span></span><span class="mean"><span data-l="tr">Sizi farklı kılan şeyi tek cümleyle söyleriz.</span><span data-l="en">What makes you different, in one sentence.</span></span></a></li>
-      <li class="rv" style="--i:3"><a href="identity"><span class="w"><span class="a"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span><span class="b" aria-hidden="true"><span data-l="tr">Marka kimliği</span><span data-l="en">Brand identity</span></span></span><span class="mean"><span data-l="tr">Her yerde çalışan logo ve görsel sistem.</span><span data-l="en">Logo and visual system that works everywhere.</span></span></a></li>
-      <li class="rv" style="--i:4"><a href="websites"><span class="w"><span class="a"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span><span class="b" aria-hidden="true"><span data-l="tr">Web &amp; SEO</span><span data-l="en">Websites &amp; SEO</span></span></span><span class="mean"><span data-l="tr">Google’da bulunur hâle getirdiğimiz hızlı, sade siteler.</span><span data-l="en">Fast, clean websites, found on Google.</span></span></a></li>
-      <li class="rv" style="--i:5"><a href="social-media"><span class="w"><span class="a"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span><span class="b" aria-hidden="true"><span data-l="tr">Sosyal medya</span><span data-l="en">Social media</span></span></span><span class="mean"><span data-l="tr">İçerik fikirleri, planları ve tasarımları.</span><span data-l="en">Content ideas, plans and designs.</span></span></a></li>
-      <li class="rv" style="--i:6"><a href="ai-visibility"><span class="w"><span class="a"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span><span class="b" aria-hidden="true"><span data-l="tr">AI görünürlüğü</span><span data-l="en">AI visibility</span></span></span><span class="mean"><span data-l="tr">AI cevaplarında markanızın adı geçsin.</span><span data-l="en">Get your brand named in AI answers.</span></span></a></li>
-      <li class="rv" style="--i:7"><a href="lead-generation"><span class="w"><span class="a">Lead generation</span><span class="b" aria-hidden="true">Lead generation</span></span><span class="mean"><span data-l="tr">Reklamları alıcılarla gerçek görüşmelere dönüştürün.</span><span data-l="en">Turn ads into real conversations with buyers.</span></span></a></li>
+      <li class="rv" style="--i:2"><a href="brand-strategy"><span class="w"><span class="a"><span data-l="tr"><span class="w3" style="--w:2.922"><b><img src="/words/marka.webp" srcset="/words/marka.webp 1x,/words/marka@2x.webp 2x" width="199" height="59" alt="" decoding="sync" fetchpriority="high" style="left:-.09em;bottom:-.074em;width:3.115em"></b>Marka</span> stratejisi</span><span data-l="en"><span class="w3" style="--w:2.725"><b><img src="/words/brand.webp" srcset="/words/brand.webp 1x,/words/brand@2x.webp 2x" width="186" height="55" alt="" decoding="sync" loading="lazy" data-en style="left:-.082em;bottom:-.074em;width:2.906em"></b>Brand</span> strategy</span></span></span><span class="mean"><span data-l="tr">Sizi farklı kılan şeyi tek cümleyle söyleriz.</span><span data-l="en">What makes you different, in one sentence.</span></span></a></li>
+      <li class="rv" style="--i:3"><a href="identity"><span class="w"><span class="a"><span data-l="tr">Marka <span class="w3" style="--w:2.644"><b><img src="/words/kimligi.webp" srcset="/words/kimligi.webp 1x,/words/kimligi@2x.webp 2x" width="210" height="102" alt="" decoding="sync" fetchpriority="high" style="left:-.238em;bottom:-.473em;width:3.28em"></b>kimliği</span></span><span data-l="en">Brand <span class="w3" style="--w:3.102"><b><img src="/words/identity.webp" srcset="/words/identity.webp 1x,/words/identity@2x.webp 2x" width="230" height="102" alt="" decoding="sync" loading="lazy" data-en style="left:-.232em;bottom:-.455em;width:3.588em"></b>identity</span></span></span></span><span class="mean"><span data-l="tr">Her yerde çalışan logo ve görsel sistem.</span><span data-l="en">Logo and visual system that works everywhere.</span></span></a></li>
+      <li class="rv" style="--i:4"><a href="websites"><span class="w"><span class="a"><span data-l="tr">Web &amp; <span class="w3" style="--w:1.803"><b><img src="/words/seo.webp" srcset="/words/seo.webp 1x,/words/seo@2x.webp 2x" width="125" height="63" alt="" decoding="sync" fetchpriority="high" style="left:-.03em;bottom:-.147em;width:1.961em"></b>SEO</span></span><span data-l="en">Websites &amp; <span class="w3" style="--w:1.803"><b><img src="/words/seo.webp" srcset="/words/seo.webp 1x,/words/seo@2x.webp 2x" width="125" height="63" alt="" decoding="sync" loading="lazy" data-en style="left:-.03em;bottom:-.147em;width:1.961em"></b>SEO</span></span></span></span><span class="mean"><span data-l="tr">Google’da bulunur hâle getirdiğimiz hızlı, sade siteler.</span><span data-l="en">Fast, clean websites, found on Google.</span></span></a></li>
+      <li class="rv" style="--i:5"><a href="social-media"><span class="w"><span class="a"><span data-l="tr"><span class="w3" style="--w:2.765"><b><img src="/words/sosyal.webp" srcset="/words/sosyal.webp 1x,/words/sosyal@2x.webp 2x" width="191" height="74" alt="" decoding="sync" fetchpriority="high" style="left:-.124em;bottom:-.351em;width:2.985em"></b>Sosyal</span> medya</span><span data-l="en"><span class="w3" style="--w:2.493"><b><img src="/words/social.webp" srcset="/words/social.webp 1x,/words/social@2x.webp 2x" width="172" height="64" alt="" decoding="sync" loading="lazy" data-en style="left:-.094em;bottom:-.156em;width:2.681em"></b>Social</span> media</span></span></span><span class="mean"><span data-l="tr">İçerik fikirleri, planları ve tasarımları.</span><span data-l="en">Content ideas, plans and designs.</span></span></a></li>
+      <li class="rv" style="--i:6"><a href="ai-visibility"><span class="w"><span class="a"><span data-l="tr"><span class="w3" style="--w:6.191"><b><img src="/words/ai-gorunurlugu.webp" srcset="/words/ai-gorunurlugu.webp 1x,/words/ai-gorunurlugu@2x.webp 2x" width="431" height="117" alt="" decoding="sync" fetchpriority="high" style="left:-.104em;bottom:-.577em;width:6.733em"></b>AI görünürlüğü</span></span><span data-l="en"><span class="w3" style="--w:4.308"><b><img src="/words/ai-visibility.webp" srcset="/words/ai-visibility.webp 1x,/words/ai-visibility@2x.webp 2x" width="312" height="116" alt="" decoding="sync" loading="lazy" data-en style="left:-.104em;bottom:-.577em;width:4.88em"></b>AI visibility</span></span></span></span><span class="mean"><span data-l="tr">AI cevaplarında markanızın adı geçsin.</span><span data-l="en">Get your brand named in AI answers.</span></span></a></li>
+      <li class="rv" style="--i:7"><a href="lead-generation"><span class="w"><span class="a"><span class="w3" style="--w:2.05"><b><img src="/words/lead.webp" srcset="/words/lead.webp 1x,/words/lead@2x.webp 2x" width="142" height="86" alt="" decoding="sync" fetchpriority="high" style="left:-.086em;bottom:-.117em;width:2.225em"></b>Lead</span> generation</span></span><span class="mean"><span data-l="tr">Reklamları alıcılarla gerçek görüşmelere dönüştürün.</span><span data-l="en">Turn ads into real conversations with buyers.</span></span></a></li>
     </ul>
   </section>
 
@@ -386,6 +400,22 @@
   o.addEventListener('click',open);c.addEventListener('click',close);
   m.addEventListener('click',function(e){if(e.target.closest('a'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+})();
+</script>
+<script>
+/* the 3D words: fetched while the opening film plays, live once the list has slid into place. Without WebGL 2, on a data saver, on a small
+   device or for visitors who asked for less motion the pictures simply stay */
+(function(){
+  var r=document.documentElement,n=navigator,c=n.connection||{};
+  document.querySelectorAll('.w3 img').forEach(function(i){function no(){i.closest('.w3').classList.add('np')}if(i.complete&&!i.naturalWidth)no();else i.addEventListener('error',no)});
+  if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||(n.deviceMemory&&n.deviceMemory<3)||!window.WebGL2RenderingContext)return;
+  var gate=new Promise(function(ok){
+    function go(){setTimeout(ok,1750)}
+    if(r.classList.contains('ready'))go();
+    else{var mo=new MutationObserver(function(){if(r.classList.contains('ready')){mo.disconnect();go()}});mo.observe(r,{attributes:true,attributeFilter:['class']})}
+  });
+  function load(){var s=document.createElement('script');s.src='/words/w3d.js?v=1';s.async=true;s.onload=function(){W3D.start({base:'/words/',vars:{fire:1},ready:true,gate:gate}).then(function(E){window.E3=E},function(){})};document.head.appendChild(s)}
+  if(document.readyState==='complete')load();else addEventListener('load',load);
 })();
 </script>
 </body>
