@@ -17,6 +17,8 @@ M={
 'work':("Portfolyo | Net Ideas","Tasarladığımız ve kodladığımız markalar: Kompas Watches, GMT Food, Sufizade, Palivor Çiftliği.","Portfolio | Net Ideas","Brands we designed and built: Kompas Watches, GMT Food, Sufizade, Palivor Çiftliği."),
 'case-kompas-watches':("Kompas Watches vaka analizi | Net Ideas","Bir İngiliz saat markasını sıfırdan nasıl kurduk: konumlandırma, kimlik, mağaza ve içerik.","Kompas Watches case study | Net Ideas","How we built a British watch brand from zero: positioning, identity, shop and content."),
 'case-gmt-food':("GMT Food vaka analizi | Net Ideas","Bir gıda bileşeni tedarikçisinin sitesini ürün listesinden çözüm rehberine nasıl çevirdik.","GMT Food case study | Net Ideas","How we turned a food ingredient supplier's site from a product list into a problem solver."),
+'case-sufizade':("Sufizade vaka analizi | Net Ideas","Osmanlı desenlerinden modern bir mum ve ev kokusu markası: kimlik, koleksiyon ve yeni site.","Sufizade case study | Net Ideas","A modern candle and home scent brand from Ottoman patterns: identity, collection and a new site."),
+'case-palivor':("Palivor Çiftliği vaka analizi | Net Ideas","Gıda, konaklama ve ev kokularını tek dilde anlatan bir çiftlik markası.","Palivor Çiftliği case study | Net Ideas","A farm brand that tells food, stays and home scents in one language."),
 'references':("Referanslar | Net Ideas","Net Ideas ile çalışan markalar ve vaka analizleri.","References | Net Ideas","Brands that work with Net Ideas, and our case studies."),
 'about':("Hakkımızda | Net Ideas","Net Ideas, Aslan Oral'ın İstanbul'da kurduğu yaratıcı ve teknik pazarlama ajansı. İnsan fikri, net sonuç.","About | Net Ideas","Net Ideas is a creative and technical marketing agency founded by Aslan Oral in Istanbul. Human ideas, net results."),
 'contact':("İletişim ve teklif | Net Ideas","Ne lazım olduğunu yazın, size teklif gönderelim. hello@netideas.studio","Contact and quotes | Net Ideas","Tell us what you need and we will send you a quote. hello@netideas.studio"),
@@ -33,15 +35,26 @@ M={
 'how-to-write-titles-people-click':("Tıklanan başlık nasıl yazılır? | Net Ideas","Önce konu, kısa ve somut: Google'da tıklanan sayfa başlıkları ve açıklamaları nasıl yazılır?","How to write titles people click? | Net Ideas","How to write page titles and descriptions that get clicked: the thing first, short and specific."),
 }
 SVC={'brand-strategy':('Marka stratejisi','Brand strategy'),'identity':('Marka kimliği','Brand identity'),'websites':('Web sitesi ve SEO','Websites and SEO'),'social-media':('Sosyal medya yönetimi','Social media'),'ai-visibility':('AI görünürlüğü (GEO)','AI visibility (GEO)'),'lead-generation':('Lead generation','Lead generation')}
-ORG={"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U,"logo":U+"logo-full.svg","image":U+"posts/geo-cover.jpg","email":"hello@netideas.studio","telephone":"+905302325643","slogan":"Human ideas, net results.","address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"areaServed":"Worldwide","knowsLanguage":["tr","en"],"founder":{"@type":"Person","name":"Aslan Oral","jobTitle":"Founder"},"sameAs":["https://www.linkedin.com/company/netideas"]}
+ORG={"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U,"logo":U+"logo-full.svg","image":U+"posts/geo-cover.jpg","email":"hello@netideas.studio","telephone":"+905302325643","slogan":"Human ideas, net results.","address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"areaServed":"Worldwide","knowsLanguage":["tr","en"],"founder":{"@type":"Person","name":"Aslan Oral","jobTitle":"Founder"},"sameAs":["https://www.linkedin.com/company/netideas","https://www.instagram.com/net__ideas/"]}
 if not os.path.exists(R+'/posts/geo-cover.jpg'): ORG.pop('image')
 path=lambda p:'' if p=='index' else p
+plain=lambda x:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',x))).strip()
+def faq(p,l):
+    """the questions of a page (<section class="faq">), read from the page itself"""
+    f=f'{R}/{p}.html'
+    if not os.path.exists(f): return None
+    m=re.search(r'<section class="faq.*?</section>',open(f,encoding='utf8').read(),re.S)
+    if not m: return None
+    g=lambda x:plain(re.search(r'<span data-l="'+l+r'">(.*?)</span>',x,re.S)[1])
+    return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":g(q),"acceptedAnswer":{"@type":"Answer","text":g(a)}} for q,a in re.findall(r'<summary>(.*?)</summary>(.*?)</details>',m[0],re.S)]}
 def seo(p,l):
     tt,td,et,ed=M[p];t,d=(tt,td) if l=='tr' else (et,ed);me=U+('' if l=='tr' else 'en/')+path(p);e=lambda x:html.escape(x,quote=True)
     g=[]
     if p in('index','contact','about'): g.append(dict(ORG,description=M['index'][1 if l=='tr' else 3]))
     if p=='index': g.append({"@type":"WebSite","@id":U+"#site","url":U,"name":"Net Ideas","inLanguage":["tr","en"],"publisher":{"@id":U+"#org"}})
     if p in SVC: g.append({"@type":"Service","name":SVC[p][l=='en'],"description":d,"url":me,"areaServed":"Worldwide","provider":{"@type":"ProfessionalService","@id":U+"#org","name":"Net Ideas","url":U}})
+    q=faq(p,l)
+    if q: g.append(q)
     if p!='index':
         g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Net Ideas","item":U+('' if l=='tr' else 'en/')},{"@type":"ListItem","position":2,"name":t.split(' | ')[0],"item":me}]})
     o=['<!--seo-->','<!-- edited this page? run: python3 tools/build.py (updates /en and the sitemap) -->']
@@ -51,6 +64,7 @@ def seo(p,l):
     o+=[f'<title>{e(t)}</title>',f'<meta name="description" content="{e(d)}">',f'<link rel="canonical" href="{me}">',
         f'<link rel="alternate" hreflang="tr" href="{U+path(p)}">',f'<link rel="alternate" hreflang="en" href="{U}en/{path(p)}">',f'<link rel="alternate" hreflang="x-default" href="{U}en/{path(p)}">',
         f'<meta property="og:title" content="{e(t)}">',f'<meta property="og:description" content="{e(d)}">',f'<meta property="og:url" content="{me}">','<meta property="og:site_name" content="Net Ideas">','<meta property="og:type" content="website">',f'<meta property="og:locale" content="{"tr_TR" if l=="tr" else "en_US"}">',
+        *([f'<meta property="og:image" content="{U}og/{p}-{l}.jpg?v=1">','<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">',f'<meta property="og:image:alt" content="{e(t.split(" | ")[0])}">','<meta name="twitter:card" content="summary_large_image">'] if os.path.exists(f'{R}/og/{p}-{l}.jpg') else []),
         '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)+'</script>','<script src="/s.js" defer></script>','<!--/seo-->']
     return '\n'.join(o)
 def put(s,p,l):
@@ -79,7 +93,7 @@ def en(s,p):
     return re.sub(r'(<button[^>]*id="lang"[^>]*>)EN(</button>)',r'\1TR\2',s)
 os.makedirs(R+'/en',exist_ok=True)
 for f in glob.glob(R+'/en/*.html'): os.remove(f)
-have=[f[:-5] for f in sorted(os.listdir(R)) if f.endswith('.html') and not f.startswith('google')]
+have=[f[:-5] for f in sorted(os.listdir(R)) if f.endswith('.html') and not f.startswith('google') and f!='404.html']      # (404.html holds both languages itself)
 for p in have:
     if p not in M: print('!! no title/description in tools/build.py for',p,'(page skipped)');continue
     f=f'{R}/{p}.html';s=put(open(f).read(),p,'tr');open(f,'w').write(s);open(f'{R}/en/{p}.html','w').write(en(s,p))

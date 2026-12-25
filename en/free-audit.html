@@ -18,6 +18,11 @@
 <meta property="og:site_name" content="Net Ideas">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://netideas.studio/og/free-audit-en.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free mini website audit">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Net Ideas", "item": "https://netideas.studio/en/"}, {"@type": "ListItem", "position": 2, "name": "Free mini website audit", "item": "https://netideas.studio/en/free-audit"}]}]}</script>
 <script src="/s.js" defer></script>
 <!--/seo-->
@@ -252,6 +257,8 @@ h1.sm{font-size:clamp(44px,7.4vw,124px)}.line.wd{max-width:30ch}
 </main>
 <footer>
   <a class="mono mail" id="mailtext" href="#" data-u="hello" data-d="netideas.studio">hello [at] netideas.studio</a>
+  <a class="mono" href="https://www.instagram.com/net__ideas/" target="_blank" rel="me noopener">Instagram</a>
+  <a class="mono" href="https://www.linkedin.com/company/netideas" target="_blank" rel="me noopener">LinkedIn</a>
   <a class="mono" href="privacy"><span data-l="en">Privacy</span></a>
   <span class="mono" lang="en">© 2026 Net Ideas · Creative strategy / Technical execution</span>
 </footer>
@@ -286,6 +293,6 @@ f.addEventListener('submit',function(e){e.preventDefault();if(f.company_fax.valu
 var s=f.site.value.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,''),em=f.email.value.trim(),a=/^[^\s@]+\.[^\s@]{2,}$/.test(s),c=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em);
 f.site.classList.toggle('err',!a);f.email.classList.toggle('err',!c);if(!a){f.site.focus();return}if(!c){f.email.focus();return}
 b.disabled=true;fetch('https://script.google.com/macros/s/AKfycbye0Zpe5Z7f54lfUKxkFFnsA2PIFEA-GQOV9FIqgngpYXXlDANsNLnZMUmUfoxh_6Jwfw/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({need:(en?'Free mini audit: ':'Ücretsiz mini analiz: ')+s,email:em,site:s,svc:'mini audit',type:'first look',fix:'',lang:en?'en':'tr',page:location.pathname,company_fax:''})}).then(function(){
-m.textContent=en?'Got it. We will look at '+s+' and write to '+em+'.':'Aldık. '+s+' sitesine bakıp '+em+' adresine yazacağız.';m.hidden=false;f.querySelector('.two').hidden=true;f.querySelector('.two').style.display='none';b.style.display='none'},function(){b.disabled=false;m.textContent=en?'Could not send. Please write to hello@netideas.studio':'Gönderilemedi. Lütfen hello@netideas.studio adresine yazın.';m.hidden=false})})})()</script>
+m.textContent=en?'Got it. We will look at '+s+' and write to '+em+'.':'Aldık. '+s+' sitesine bakıp '+em+' adresine yazacağız.';f.classList.add('done');m.hidden=false;f.querySelector('.two').hidden=true;f.querySelector('.two').style.display='none';b.style.display='none'},function(){b.disabled=false;m.textContent=en?'Could not send. Please write to hello@netideas.studio':'Gönderilemedi. Lütfen hello@netideas.studio adresine yazın.';m.hidden=false})})})()</script>
 </body>
 </html>
