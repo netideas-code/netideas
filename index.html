@@ -221,7 +221,7 @@
   <section class="seen" id="seen" aria-labelledby="seen-h"><div class="seen-in">
     <p class="kick mono"><b>_</b>creative</p>
     <div class="eyes">
-      <video class="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video class="film" muted loop playsinline preload="none" poster="eyes-poster.jpg?v=7" aria-hidden="true" tabindex="-1"></video>
     </div>
     <h2 id="seen-h"><span data-l="en">We make sure the right eyes <em>see&nbsp;you.</em></span><span data-l="tr">Doğru gözlerin <em>sizi görmesi</em> için çalışıyoruz.</span></h2>
     <p class="sub"><span data-l="en">Strategy, creative and media, made to be noticed by the people who buy.</span><span data-l="tr">Strateji, kreatif ve medya: satın alacak kişilerin sizi fark etmesi için.</span></p>
@@ -367,23 +367,19 @@
 })();
 </script>
 <script>
-/* the eyes film: loads when it is near, starts from its first frame when it scrolls into view */
+/* the eyes film: a still of its first frame is there from the start, the film loads when it is near and plays while any of it is in view.
+   Nothing here waits for one event: if a start is missed or the browser pauses it, the next scroll, touch, focus or return to the tab starts it again */
 (function(){
   var film=document.querySelector('.film');if(!film)return;
-  var root=document.documentElement;
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function poster(){film.poster='eyes-poster.jpg?v=6'}
+  var root=document.documentElement,seen=false,src='';
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window))return;
+  function go(){if(!seen||!src||!film.paused||document.hidden)return;var p=film.play();if(p&&p.catch)p.catch(function(){})}
   function init(){
-    if(still||!('IntersectionObserver' in window)){poster();return}
-    var src=(window.matchMedia&&matchMedia('(max-width:760px)').matches)?'eyes-720.mp4?v=6':'eyes-1080.mp4?v=6', loaded=false;
     film.muted=true;
-    new IntersectionObserver(function(es,io){es.forEach(function(e){if(e.isIntersecting&&!loaded){loaded=true;film.src=src;film.load();io.disconnect()}})},{rootMargin:'900px 0px'}).observe(film);
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.intersectionRatio>=.3){
-        if(film.paused&&loaded){try{film.currentTime=0}catch(x){}var p=film.play();if(p&&p.catch)p.catch(poster)}
-      }else if(!e.isIntersecting){film.pause()}
-    })},{threshold:[0,.3]}).observe(film);
-    film.addEventListener('canplay',function(){var r=film.getBoundingClientRect();if(film.paused&&r.top<innerHeight*.75&&r.bottom>innerHeight*.25){var p=film.play();if(p&&p.catch)p.catch(poster)}});
+    new IntersectionObserver(function(es,io){es.forEach(function(e){if(e.isIntersecting&&!src){src=matchMedia('(max-width:760px)').matches?'eyes-720.mp4?v=7':'eyes-1080.mp4?v=7';film.src=src;film.load();io.disconnect();go()}})},{rootMargin:'900px 0px'}).observe(film);
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;if(seen)go();else film.pause()},{rootMargin:'60px 0px'}).observe(film);
+    film.addEventListener('canplay',go);film.addEventListener('pause',function(){setTimeout(go,400)});
+    ['scroll','pointerdown','pointermove','touchend','focus','pageshow'].forEach(function(n){addEventListener(n,go,{passive:true})});document.addEventListener('visibilitychange',go);
   }
   /* wait for the intro to finish, so the film never competes with it for the network */
   if(root.classList.contains('ready'))init();
@@ -423,6 +419,8 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.v;v.near=e.isIntersecting;if(!v.near)v.pause();else if(!v.held)play(v)})},{rootMargin:'80px 0px'});
     W.forEach(function(w,i){if(V[i]){var li=w.closest('li');li.v=V[i];io.observe(li)}});
   }
+  function again(){if(!document.hidden)V.forEach(function(v){if(v&&v.near&&!v.held&&v.paused)play(v)})}
+  ['focus','pageshow','touchend'].forEach(function(n){addEventListener(n,again,{passive:true})});document.addEventListener('visibilitychange',again);
   var up=0,at=null,S=document.querySelector('.ww');
   function live(){
     if(up!==1||!at)return;up=2;
