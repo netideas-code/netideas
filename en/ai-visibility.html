@@ -182,6 +182,7 @@ addEventListener('pageswap',function(e){if(e.viewTransition)e.viewTransition.ski
   .w3{display:inline-block;width:calc(var(--w)*1em);font-size:1.12em;line-height:0;text-align:left;letter-spacing:-.055em;color:transparent;-webkit-user-select:none;user-select:none}
   .w3 b{position:relative;display:inline-block;width:0;height:0}
   .w3 img,.w3 video{position:absolute;z-index:-1;max-width:none;height:auto;pointer-events:none;transition:opacity .22s linear}
+  video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
   .w3 video:not(.on),.w3.x img,.w3.x video{opacity:0}
   .w3.np:not(.x){color:inherit}.w3.np b{display:none}
   .svc .top{padding-top:clamp(18px,1.6vw,28px)}.svc .top .line{margin-top:calc(clamp(18px,2.6vh,28px) + clamp(16px,min(3.6vw,5vh),60px))}      /* the sea of dots */
@@ -285,7 +286,7 @@ addEventListener('pageswap',function(e){if(e.viewTransition)e.viewTransition.ski
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
 })();
 </script>
-<script src="/words/title.js?v=5" defer></script>
+<script src="/words/title.js?v=6" defer></script>
 <script src="/mini.js?v=1" defer></script>
 </body>
 </html>
