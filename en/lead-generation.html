@@ -158,6 +158,21 @@
 </style>
 <style>.eg{display:flex;align-items:center;gap:20px;width:min(760px,100%);margin:28px auto 0;text-decoration:none;color:var(--ink)}.eg img{width:148px;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:10px;flex:none}.eg>span:nth-child(2){flex:1;display:block}.eg .mono{display:block;color:var(--blue)}.eg b{display:block;font-size:22px;letter-spacing:-.035em;line-height:1.2}.eg small{display:block;font-size:16px;line-height:1.4;color:var(--muted)}.eg:hover b{color:var(--blue)}@media(max-width:700px){.eg{gap:14px;align-items:flex-start}.eg img{width:104px}.eg>.ar{display:none}}</style>
 <style>.mfoot{display:flex;gap:10px;flex-wrap:wrap}</style>
+<style>/* the 3D word in the title: a picture first, then a film of it, live 3D under a mouse (words/title.js) */
+  main{overflow-x:clip}
+  .svc h1{position:relative;isolation:isolate}
+  .svc .crumb{position:relative;z-index:2}.svc .top{position:relative}      /* the films have a white ground: it stays under the line above */
+  .svc .top .line{text-wrap:balance}
+  .w3c{position:absolute;z-index:4;display:block;pointer-events:none}
+  .w3{display:inline-block;width:calc(var(--w)*1em);font-size:1.12em;line-height:0;text-align:left;letter-spacing:-.055em;color:transparent;-webkit-user-select:none;user-select:none}
+  .w3 b{position:relative;display:inline-block;width:0;height:0}
+  .w3 img,.w3 video{position:absolute;z-index:-1;max-width:none;height:auto;pointer-events:none;transition:opacity .22s linear}
+  .w3 video:not(.on),.w3.x img,.w3.x video{opacity:0}
+  .w3.np:not(.x){color:inherit}.w3.np b{display:none}
+  .svc .w3{margin-right:.1em}.svc .top{padding-top:clamp(22px,1.8vw,32px)}
+  @media (max-width:760px){.svc h1{font-size:min(clamp(46px,min(7.6vw,10.5vh),128px),calc((100vw - 2*var(--pad))/7.8))}.svc .top{padding-top:20px}}      /* one line, down to 320 px */
+  @media (prefers-reduced-motion:reduce){.w3 img{transition:none}}
+</style>
 </head>
 <body>
 <div class="topline mono" lang="en"><span><b>_</b> Creative strategy / Technical execution</span><span class="tl-r">Istanbul — Global</span></div>
@@ -178,7 +193,7 @@
     <a href="./#what"><span class="ar bk" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span><span data-l="en">Services</span></a>
     <span lang="en">06_ Technical execution</span>
   </div>
-  <div class="top"><h1 class="rv" style="--i:1">Lead generation</h1><p class="line rv" style="--i:2"><span data-l="en">Turn Google, Meta, LinkedIn and ChatGPT ads into real conversations with buyers.</span></p></div>
+  <div class="top"><h1 class="rv" style="--i:1"><span class="w3" style="--w:2.05"><b data-i="5" data-f="lead -.109 -.134 2.266  290 190" data-l2="lead-l -.096 -.129 2.25  504 326"><img src="/words/lead-s.webp" srcset="/words/lead-s.webp 1x,/words/lead-l.webp 2x" width="248" height="155" alt="" decoding="sync" fetchpriority="high" style="left:-.065em;bottom:-.117em;width:2.212em"></b>Lead</span> generation</h1><p class="line rv" style="--i:2"><span data-l="en">Turn Google, Meta, LinkedIn and ChatGPT ads into real conversations with buyers.</span></p></div>
   <section class="y1 rv" style="--i:3" aria-label="Deliverables"><span class="mono yk"><span data-l="en">You get_</span></span><ul class="rl"><li><b><span data-l="en">Paid ads</span></b><small><span data-l="en">We set up and run Google, Meta, LinkedIn and ChatGPT ads.</span></small></li><li><b><span data-l="en">Landing pages</span></b><small><span data-l="en">We build pages that take ad clicks to a form.</span></small></li><li><b><span data-l="en">Lead magnets</span></b><small><span data-l="en">We create guides and tools people trade an email for.</span></small></li><li><b><span data-l="en">Email sequences</span></b><small><span data-l="en">We write the emails that turn a sign-up into a call.</span></small></li></ul></section>
   <div class="bot rv" style="--i:4"><a class="qbox" href="contact?s=lead"><span><span class="mono"><span data-l="en">get a quote_</span></span><b><span data-l="en">Let’s turn ads into <em>conversations</em>.</span></b></span><span class="pill cta wbtn"><span data-l="en">Get a quote</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></span></a></div>
   <a class="eg rv" style="--i:5" href="case-gmt-food"><img src="/work/gmt-shot.jpg" alt="GMT Food" loading="lazy"><span><span class="mono"><span data-l="en">example_</span></span><b>GMT Food</b><small><span data-l="en">We replaced forms with WhatsApp and sample requests.</span></small></span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
@@ -216,5 +231,6 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
 })();
 </script>
+<script src="/words/title.js?v=4" defer></script>
 </body>
 </html>

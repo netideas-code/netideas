@@ -465,7 +465,7 @@
   function live(){
     if(up!==1||!at)return;up=2;
     var s=document.createElement('script'),d=[],p=0,k=0;function tick(t){if(p)d.push(t-p);p=t;if(++k<14)requestAnimationFrame(tick)}requestAnimationFrame(tick);
-    s.src='/words/w3d.js?v=3';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
+    s.src='/words/w3d.js?v=4';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
       W3D.start({base:'/words/',vars:{fire:1},ready:true,lazy:true,event:at,beat:(d[d.length>>1]||16)/1000,
         clip:function(i){var v=V[i];return v&&v.off&&v.classList.contains('on')?v.off+v.currentTime:0},
         front:function(i){var v=V[i];if(v){v.held=1;v.pause()}},
