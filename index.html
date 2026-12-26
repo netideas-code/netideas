@@ -210,11 +210,15 @@
   .pf{margin:clamp(84px,10vw,152px) 0 clamp(72px,8.6vw,130px);text-align:center}
   .pf h2{margin:0 0 clamp(30px,3.6vw,54px);font-size:var(--sub);font-weight:700;letter-spacing:-.055em;line-height:1.04}
   .pf h2 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.03em;color:var(--blue)}
-  .pf ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);list-style:none;margin:0;padding:0}
+  .pf ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:34px;gap:var(--g);list-style:none;margin:0;padding:0}
   .pf a{display:block;color:inherit;text-decoration:none}.pf img{display:block}
   .pf .stg{position:relative;display:block;aspect-ratio:.86;overflow:hidden;border-radius:clamp(14px,1.4vw,22px);background:var(--st);container-type:inline-size}
   .pf .lo{position:absolute;left:0;right:0;margin:auto;height:auto;top:0;bottom:auto;transform:translateY(-50%);margin-top:16.5cqw}
-  .pf .lo.kompas{width:41cqw}.pf .lo.sufizade{width:52cqw}.pf .lo.palivor{width:25cqw}
+  .pf .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* a busy pattern gets a plain label under the logo, as on the boxes */
+  .pf .lo{box-sizing:content-box}.pf .lo.kompas{width:38cqw;padding:4.6cqw 9cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M11 1h78l10 14-10 14H11L1 15z' fill='%23fff' stroke='%23101010' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .pf .lo.sufizade{width:46cqw;padding:3.4cqw 7cqw;background:#F8F1E3;border-radius:99px}.pf .lo.palivor{width:28cqw}.pf .lo.borders{width:32cqw;padding:3cqw 5cqw 3.6cqw 4.2cqw;background:#F6F3EE;border-radius:3cqw}
+  @media (min-width:761px) and (max-width:1080px){.pf ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .pf .phn{position:absolute;left:21cqw;top:33cqw;width:58cqw;overflow:hidden;border-radius:7.4cqw;border:1.7cqw solid #0C0C0C;background:#0C0C0C;box-shadow:0 5cqw 12cqw -4cqw rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .pf .phn img{width:100%;height:auto;border-radius:5.7cqw}
   .pf .ln{display:block;margin-top:16px;font-size:var(--txt);line-height:1.38;color:var(--muted)}
@@ -224,7 +228,7 @@
   @media (max-width:760px){
     .pf{margin:72px 0 56px}.pf ul{grid-template-columns:minmax(0,1fr);row-gap:26px}
     .pf .stg{aspect-ratio:1.5}.pf .lo{left:7cqw;right:auto;margin:0;top:50%}
-    .pf .lo.kompas{width:36cqw}.pf .lo.sufizade{width:39cqw}.pf .lo.palivor{width:27cqw;left:11.5cqw}
+    .pf .lo.kompas{width:30cqw;padding:3.6cqw 5.6cqw}.pf .lo.sufizade{width:33cqw;padding:2.6cqw 4.4cqw}.pf .lo.palivor{width:27cqw;left:14cqw}.pf .lo.borders{width:27cqw;left:9.5cqw}
     .pf .phn{left:auto;right:7.5cqw;top:8cqw;width:38cqw;border-radius:5.2cqw;border-width:1.2cqw}.pf .phn img{border-radius:4cqw}
     .pf .ln{margin-top:11px;font-size:16px}
     /* the first screen on a phone: one clean left edge, the dashes in one line under the logo */
@@ -250,13 +254,21 @@
   @media (max-width:760px){.mf{grid-template-columns:minmax(0,1fr)}.mf .pill{width:100%;justify-content:space-between}}
 </style>
 <style>/* a service's 3D word travels from the list to the title */
-  @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-  ::view-transition-group(word){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,.8,.2,1);transform-origin:0 0}
-  ::view-transition-image-pair(word){isolation:auto}::view-transition-old(word),::view-transition-new(word){animation:none;mix-blend-mode:normal;width:100%;height:100%}
-  ::view-transition-old(word){display:none}.vo::view-transition-old(word){display:block}.vo::view-transition-new(word){display:none}
-  ::view-transition-old(root){animation-duration:.12s}::view-transition-new(root){animation-duration:.24s}
-  .vt .w3c{visibility:hidden}.w3.vt img{opacity:1!important;transition:none!important}.w3.vt video{opacity:0!important;transition:none!important}
-  .vt .rv{animation:none}
+  .vt .w3c{visibility:hidden}.w3 canvas.sn{position:absolute;z-index:-1;height:auto}.w3.gone b>img{opacity:0!important;transition:none!important}
+</style>
+<style id="go">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation-duration:.16s}::view-transition-new(root){animation-duration:.24s}::view-transition{pointer-events:none}.vt .rv{animation:none!important}</style>
+<style id="ui">
+/* one arrow, one button, one box: the same on every page */
+.ar{width:18px;height:18px;margin-left:8px;vertical-align:-.12em;color:var(--blue)}.crumb .ar.bk{margin:0 8px 0 0;vertical-align:-.35em}
+.pill .ar{width:auto;height:auto;margin:-1px -1px -1px 18px;vertical-align:0;color:inherit}.pill .ar svg{width:18px;height:18px}
+.pill:not(.mono){font-size:18px;font-weight:500}main .pill:not(.mono),.mfoot .cta,main .qbox .wbtn{height:56px;padding:0 26px;font-size:18px;font-weight:500}.pill:has(.ar),main .pill:not(.mono):has(.ar),.mfoot .cta:has(.ar),main .qbox .wbtn{padding-right:0}
+.mini .pill.solid,main .fa .pill,.way.run .pill.solid,.way.plan .pill.solid,.score .pill,.qbox .wbtn{background:#fff;border-color:#fff;color:var(--blue);box-shadow:none}main .fa .pill:hover,.way.run .pill.solid:hover,.way.plan .pill.solid:hover,.mini .pill.solid:hover,.score .pill:hover,.qbox:hover .wbtn{background:#E9EDFF;border-color:#E9EDFF;color:var(--blue);transform:none;box-shadow:none}
+main .fa .pill .ar,.way.run .pill.solid .ar,.way.plan .pill.solid .ar,.mini .pill.solid .ar,.score .pill .ar,.qbox .wbtn .ar{background:none;border-left-color:rgba(11,59,255,.18);color:var(--blue)}
+.mini,.fa{border-radius:20px;background:var(--blue);color:#fff}.mini h2 em{color:#fff}.mini .ms{color:rgba(255,255,255,.86)}
+.fa{padding:clamp(26px,3vw,40px);gap:16px;box-sizing:border-box}.fa .mono{color:rgba(255,255,255,.8)}.fa .hp{display:none}.fa button{margin-top:0}
+.mf input,.fa input{height:56px;border-radius:999px;padding:0 24px;background:rgba(255,255,255,.16);color:#fff;font-size:18px}.mf input::placeholder,.fa input::placeholder{color:rgba(255,255,255,.86)}
+.mf input:focus,.fa input:focus{outline:2px solid #fff}.mf input.err,.fa input.err{outline:2px solid #FFD0D0}.mf input:-webkit-autofill,.fa input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
 </style>
 </head>
 <body>
@@ -278,9 +290,10 @@
   <section class="pf" id="work" aria-labelledby="pf-h">
     <h2 id="pf-h"><span data-l="tr">Seçilmiş <em>işler</em></span><span data-l="en">Selected <em>work</em></span></h2>
     <ul>
-      <li><a href="case-kompas-watches"><span class="stg" style="--st:#F59A23"><img class="lo kompas" src="work/kompas-l.webp" width="420" height="73" alt="Kompas Watches" loading="lazy" decoding="async"><span class="phn"><img src="work/kompas-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">İngiliz saat markası</span><span data-l="en">British watch brand</span></span></a></li>
-      <li><a href="case-sufizade"><span class="stg" style="--st:#0B3B31"><img class="lo sufizade" src="work/sufizade-l.webp" width="520" height="112" alt="Sufizade" loading="lazy" decoding="async"><span class="phn"><img src="work/sufizade-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">Mum ve ev kokuları</span><span data-l="en">Candles and home scents</span></span></a></li>
-      <li><a href="case-palivor"><span class="stg" style="--st:#5C1418"><img class="lo palivor" src="work/palivor-l.webp" width="198" height="168" alt="Palivor Çiftliği" loading="lazy" decoding="async"><span class="phn"><img src="work/palivor-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">Gıda, konaklama, ev kokuları</span><span data-l="en">Food, stays, home scents</span></span></a></li>
+      <li><a href="case-kompas-watches"><span class="stg" style="--st:#fff"><img class="bg" src="work/kompas-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><img class="lo kompas" src="work/kompas-l.webp" width="420" height="73" alt="Kompas Watches" loading="lazy" decoding="async"><span class="phn"><img src="work/kompas-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">İngiliz saat markası</span><span data-l="en">British watch brand</span></span></a></li>
+      <li><a href="case-sufizade"><span class="stg" style="--st:#1B2A7A"><img class="bg" src="work/sufizade-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><img class="lo sufizade" src="work/sufizade-g.webp" width="560" height="121" alt="Sufizade" loading="lazy" decoding="async"><span class="phn"><img src="work/sufizade-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">Mum ve ev kokuları</span><span data-l="en">Candles and home scents</span></span></a></li>
+      <li><a href="case-palivor"><span class="stg" style="--st:#24351C"><img class="bg" src="work/palivor-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><img class="lo palivor" src="work/palivor-l.webp" width="198" height="168" alt="Palivor Çiftliği" loading="lazy" decoding="async"><span class="phn"><img src="work/palivor-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">Gıda, konaklama, ev kokuları</span><span data-l="en">Food, stays, home scents</span></span></a></li>
+      <li><a href="work#borders"><span class="stg" style="--st:#5E1426"><img class="bg" src="work/borders-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><img class="lo borders" src="work/borders-l.webp" width="520" height="263" alt="Borders Archive" loading="lazy" decoding="async"><span class="phn"><img src="work/borders-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span data-l="tr">Deep house DJ ikilisi</span><span data-l="en">Deep house DJ duo</span></span></a></li>
     </ul>
     <a class="all" href="work"><span data-l="tr">Tüm portfolyo</span><span data-l="en">Full portfolio</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
   </section>
@@ -482,7 +495,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
     W.forEach(function(w,i){
       var b=w.querySelector('b'),q=b&&b.dataset.f?b.dataset.f.split(' '):0,v;if(!q||w.classList.contains('np'))return;
       v=V[i]=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;['muted','loop','playsinline','disablepictureinpicture','disableremoteplayback'].forEach(function(a){v.setAttribute(a,'')});
-      v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.preload=mouse?'auto':'none';v.width=q[5];v.height=q[6];v.style.cssText='left:'+q[1]+'em;bottom:'+q[2]+'em;width:'+q[3]+'em';v.off=+q[4];v.src='/words/'+q[0]+'.mp4?v=3';
+      v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.preload=mouse?'auto':'none';v.width=q[5];v.height=q[6];v.style.cssText='left:'+q[1]+'em;bottom:'+q[2]+'em;width:'+q[3]+'em';v.off=+q[4];v.src='/words/'+q[0]+'.mp4?v=5';
       function on(){v.classList.add('on')}
       v.addEventListener('playing',function(){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(on);else setTimeout(on,60)},{once:true});b.appendChild(v)});
   }
@@ -508,7 +521,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
   if(mouse&&S)S.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;at=e;live()},{passive:true});
   function when(ok){      /* the opening film has ended and the list has slid into place */
     function go(){setTimeout(ok,900)}
-    if(r.classList.contains('ready'))go();
+    if(r.classList.contains('ready')){ok();return}
     else{var mo=new MutationObserver(function(){if(r.classList.contains('ready')){mo.disconnect();go()}});mo.observe(r,{attributes:true,attributeFilter:['class']})}
   }
   if(document.readyState==='complete')films();else addEventListener('load',films);
@@ -516,19 +529,33 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
 })();
 </script>
 <script>
-/* the word travels to the title of its page; and that page is fetched as soon as a pointer or a finger is on its line */
+/* the word travels to the title of its page, moving picture and all: the frame it stands at and the moment of its film go with it.
+   And that page is fetched as soon as a pointer or a finger is on its line */
 (function(){
-  var L=document.querySelector('.services'),w=null,to='',R=document.documentElement,seen={};if(!L)return;
+  var L=document.querySelector('.services'),w=null,to='',R=document.documentElement,seen={},sn=null,el=null;
+  addEventListener('pagereveal',function(e){var t=e.viewTransition;if(t){if(R.classList.contains('intro'))t.skipTransition();else R.classList.add('vt0')}});
+  if(!L)return;
   function word(a){return [].slice.call(a.querySelectorAll('.w3')).filter(function(x){return x.offsetParent})[0]}
   function soon(e){var a=e.target.closest&&e.target.closest('a');if(!a||seen[a.href]||(navigator.connection||{}).saveData)return;seen[a.href]=1;if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}
-    var x=word(a),b=x&&x.querySelector('b');if(b&&b.dataset.f)new Image().src='/words/'+b.dataset.f.split(' ')[0]+(devicePixelRatio>1.5?'-l':'-s')+'.webp'}
+    var x=word(a),b=x&&x.querySelector('b');if(b&&b.dataset.f)new Image().src='/words/'+b.dataset.f.split(' ')[0]+(devicePixelRatio>1.5?'-l':'-s')+'.webp';
+    if(!seen.js){seen.js=1;var j=document.createElement('link');j.rel='prefetch';j.as='script';j.href='/words/title.js?v=8';document.head.appendChild(j)}}
   L.addEventListener('pointerover',soon,{passive:true});L.addEventListener('touchstart',soon,{passive:true});
-  if(!('onpageswap' in window))return;
-  L.addEventListener('click',function(e){var a=e.target.closest('a');w=null;if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){w=word(a);to=a.href;document.querySelectorAll('.w3 video').forEach(function(v){v.pause()})}});
-  addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var u=e.activation&&e.activation.entry&&e.activation.entry.url,i=w&&!w.classList.contains('np')&&w.querySelector('img');
-    if(!i||u!==to){v.skipTransition();return}R.classList.add('vt');w.classList.add('vt');i.style.viewTransitionName='word'});
-  addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()});
-  addEventListener('pageshow',function(){R.classList.remove('vt');if(w){w.classList.remove('vt');w.querySelector('img').style.viewTransitionName='';w=null}});
+  /* what is on the screen now: the film, the live 3D, or the picture */
+  function take(){
+    var b=w.querySelector('b'),i=b.querySelector('img'),v=b.querySelector('video'),live=w.classList.contains('x'),o={to:new URL(to).pathname.replace(/\.html$/,''),at:Date.now(),t:0},c,g,q,k,r,z;el=i;
+    if(v&&v.classList.contains('on')&&v.videoWidth)try{
+      c=document.createElement('canvas');r=v.getBoundingClientRect();k=live?Math.min(2,devicePixelRatio||1):1;c.width=live?Math.round(r.width*k):v.videoWidth;c.height=live?Math.round(r.height*k):v.videoHeight;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      if(live){q=document.querySelector('.w3c');E3.paint(true);z=q.getBoundingClientRect();k=q.width/z.width;g.drawImage(q,(r.x-z.x)*k,(r.y-z.y)*k,r.width*k,r.height*k,0,0,c.width,c.height);c.className='sn';c.style.cssText=v.style.cssText;b.appendChild(sn=c);el=c}
+      else{g.drawImage(v,0,0);o.t=v.currentTime;el=v}
+      o.s=c.toDataURL('image/jpeg',.92);
+    }catch(e){el=i;o.s=0;o.t=0}
+    if(!o.s)o.s=i.currentSrc||i.src;
+    o.l=parseFloat(el.style.left);o.b=parseFloat(el.style.bottom);o.w=parseFloat(el.style.width);r=el.getBoundingClientRect();o.a=r.width/r.height;
+    try{sessionStorage.setItem('ni-w',JSON.stringify(o));return true}catch(e){}
+  }
+  L.addEventListener('click',function(e){var a=e.target.closest('a');w=null;if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){w=word(a);to=a.href;if(w&&w.classList.contains('np'))w=null;if(w&&!('onpageswap' in window))take()}});
+  addEventListener('pageswap',function(e){var u=e.activation&&e.activation.entry&&e.activation.entry.url;if(!w||u!==to||!take()||!e.viewTransition)return;if(sn)R.classList.add('vt');if(el.tagName!=='IMG')w.classList.add('gone');el.style.viewTransitionName='word'});
+  addEventListener('pageshow',function(e){if(!e.persisted)return;R.classList.remove('vt');if(w)w.classList.remove('gone');if(sn)sn.remove();if(el)el.style.viewTransitionName='';w=sn=el=null});
 })();
 </script>
 <script src="/mini.js?v=1" defer></script>

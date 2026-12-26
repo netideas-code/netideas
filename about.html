@@ -195,6 +195,21 @@
 </style>
 <style>.who{margin-top:clamp(64px,10vh,130px)}.who h2{margin:12px 0 0;font-size:clamp(40px,5vw,76px);letter-spacing:-.055em;line-height:1}.who p{margin:16px 0 0;max-width:44ch;font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--muted)}</style>
 <style>.mfoot{display:flex;gap:10px;flex-wrap:wrap}</style>
+<style id="go">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation-duration:.16s}::view-transition-new(root){animation-duration:.24s}::view-transition{pointer-events:none}.vt .rv{animation:none!important}</style>
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')})</script>
+<style id="ui">
+/* one arrow, one button, one box: the same on every page */
+.ar{width:18px;height:18px;margin-left:8px;vertical-align:-.12em;color:var(--blue)}.crumb .ar.bk{margin:0 8px 0 0;vertical-align:-.35em}
+.pill .ar{width:auto;height:auto;margin:-1px -1px -1px 18px;vertical-align:0;color:inherit}.pill .ar svg{width:18px;height:18px}
+.pill:not(.mono){font-size:18px;font-weight:500}main .pill:not(.mono),.mfoot .cta,main .qbox .wbtn{height:56px;padding:0 26px;font-size:18px;font-weight:500}.pill:has(.ar),main .pill:not(.mono):has(.ar),.mfoot .cta:has(.ar),main .qbox .wbtn{padding-right:0}
+.mini .pill.solid,main .fa .pill,.way.run .pill.solid,.way.plan .pill.solid,.score .pill,.qbox .wbtn{background:#fff;border-color:#fff;color:var(--blue);box-shadow:none}main .fa .pill:hover,.way.run .pill.solid:hover,.way.plan .pill.solid:hover,.mini .pill.solid:hover,.score .pill:hover,.qbox:hover .wbtn{background:#E9EDFF;border-color:#E9EDFF;color:var(--blue);transform:none;box-shadow:none}
+main .fa .pill .ar,.way.run .pill.solid .ar,.way.plan .pill.solid .ar,.mini .pill.solid .ar,.score .pill .ar,.qbox .wbtn .ar{background:none;border-left-color:rgba(11,59,255,.18);color:var(--blue)}
+.mini,.fa{border-radius:20px;background:var(--blue);color:#fff}.mini h2 em{color:#fff}.mini .ms{color:rgba(255,255,255,.86)}
+.fa{padding:clamp(26px,3vw,40px);gap:16px;box-sizing:border-box}.fa .mono{color:rgba(255,255,255,.8)}.fa .hp{display:none}.fa button{margin-top:0}
+.mf input,.fa input{height:56px;border-radius:999px;padding:0 24px;background:rgba(255,255,255,.16);color:#fff;font-size:18px}.mf input::placeholder,.fa input::placeholder{color:rgba(255,255,255,.86)}
+.mf input:focus,.fa input:focus{outline:2px solid #fff}.mf input.err,.fa input.err{outline:2px solid #FFD0D0}.mf input:-webkit-autofill,.fa input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+</style>
 </head>
 <body>
 <div class="topline mono" lang="en"><span><b>_</b> Creative strategy / Technical execution</span><span class="tl-r">Istanbul — Global</span></div>
