@@ -211,13 +211,14 @@
   .pf{margin:clamp(84px,10vw,152px) 0 clamp(72px,8.6vw,130px);text-align:center}
   .pf h2{margin:0 0 clamp(30px,3.6vw,54px);font-size:var(--sub);font-weight:700;letter-spacing:-.055em;line-height:1.04}
   .pf h2 em{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.03em;color:var(--blue)}
-  .pf ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:34px;gap:var(--g);list-style:none;margin:0;padding:0}
+  .pf ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:34px;gap:var(--g);list-style:none;margin:0;padding:0}
   .pf a{display:block;color:inherit;text-decoration:none}.pf img{display:block}
   .pf .stg{position:relative;display:block;aspect-ratio:.86;overflow:hidden;border-radius:clamp(14px,1.4vw,22px);background:var(--st);container-type:inline-size}
   .pf .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* the logo stands on the right under the card, so nothing covers the pattern */
-  .pf .lo{flex:none;height:auto}.pf .lo.kompas{width:96px}.pf .lo.sufizade{width:112px}.pf .lo.palivor{width:96px}.pf .lo.borders{width:68px}
-  @media (min-width:761px) and (max-width:1080px){.pf ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pf .lo{flex:none;height:auto}.pf .lo.kompas{width:96px}.pf .lo.sufizade{width:112px}.pf .lo.palivor{width:96px}.pf .lo.borders{width:68px}.pf .lo.nitt{width:70px}
+  @media (min-width:1081px){.pf ul{column-gap:clamp(14px,1.4vw,24px)}}
+  @media (min-width:761px) and (max-width:1080px){.pf ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pf li:last-child{grid-column:1/-1}.pf li:last-child .stg{aspect-ratio:1.76}.pf li:last-child .phn{left:35cqw;top:8cqw;width:30cqw;border-radius:4cqw;border-width:.9cqw}.pf li:last-child .phn img{border-radius:3.1cqw}}
   .pf .phn{position:absolute;left:21cqw;top:15cqw;width:58cqw;overflow:hidden;border-radius:7.4cqw;border:1.7cqw solid #0C0C0C;background:#0C0C0C;box-shadow:0 5cqw 12cqw -4cqw rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .pf .phn img{width:100%;height:auto;border-radius:5.7cqw}
   .pf .ln{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;margin-top:14px;padding:0 4px;font-size:17px;line-height:1.3;color:var(--muted);text-align:left}.pf .tx{min-width:0;text-wrap:balance}
@@ -291,6 +292,7 @@ main .fa .pill .ar,.way.run .pill.solid .ar,.way.plan .pill.solid .ar,.mini .pil
       <li><a href="case-kompas-watches"><span class="stg" style="--st:#fff"><img class="bg" src="work/kompas-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><span class="phn"><img src="work/kompas-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span class="tx"><span data-l="tr">İngiliz saat markası</span><span data-l="en">British watch brand</span></span><img class="lo kompas" src="work/kompas-l.webp" width="420" height="73" alt="Kompas Watches" loading="lazy" decoding="async"></span></a></li>
       <li><a href="case-sufizade"><span class="stg" style="--st:#1B2A7A"><img class="bg" src="work/sufizade-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><span class="phn"><img src="work/sufizade-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span class="tx"><span data-l="tr">Mum ve ev kokuları</span><span data-l="en">Candles and home scents</span></span><img class="lo sufizade" src="work/sufizade-g.webp" width="560" height="121" alt="Sufizade" loading="lazy" decoding="async"></span></a></li>
       <li><a href="case-palivor"><span class="stg" style="--st:#D9DCDD"><img class="bg" src="work/palivor-p.webp?v=2" width="860" height="1000" alt="" loading="lazy" decoding="async"><span class="phn"><img src="work/palivor-m.webp?v=2" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span class="tx"><span data-l="tr">Gıda, konaklama, ev kokuları</span><span data-l="en">Food, stays, home scents</span></span><img class="lo palivor" src="work/palivor-l.webp?v=2" width="420" height="208" alt="Palivor Çiftliği" loading="lazy" decoding="async"></span></a></li>
+      <li><a href="work#nitt"><span class="stg" style="--st:#6B202D"><img class="bg" src="work/nitt-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><span class="phn"><img src="work/nitt-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span class="tx"><span data-l="tr">Örgü ve kazak markası</span><span data-l="en">Knitwear brand</span></span><img class="lo nitt" src="work/nitt-l.webp" width="480" height="205" alt="Nitt Studio" loading="lazy" decoding="async"></span></a></li>
       <li><a href="work#borders"><span class="stg" style="--st:#85CED1"><img class="bg" src="work/borders-aqua-p.webp" width="860" height="1000" alt="" loading="lazy" decoding="async"><span class="phn"><img src="work/borders-aqua-m.webp" width="486" height="992" alt="" loading="lazy" decoding="async"></span></span><span class="ln"><span class="tx"><span data-l="tr">Deep house DJ ikilisi</span><span data-l="en">Deep house DJ duo</span></span><img class="lo borders" src="work/borders-mark-l.webp" width="520" height="295" alt="Borders Archive" loading="lazy" decoding="async"></span></a></li>
     </ul>
     <a class="all" href="work"><span data-l="tr">Tüm portfolyo</span><span data-l="en">Full portfolio</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10M9 4l5 5-5 5"/></svg></span></a>
@@ -510,7 +512,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
   function live(){
     if(up!==1||!at)return;up=2;
     var s=document.createElement('script'),d=[],p=0,k=0;function tick(t){if(p)d.push(t-p);p=t;if(++k<14)requestAnimationFrame(tick)}requestAnimationFrame(tick);
-    s.src='/words/w3d.js?v=7';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
+    s.src='/words/w3d.js?v=8';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
       W3D.start({base:'/words/',vars:{fire:1},ready:true,lazy:true,event:at,beat:(d[d.length>>1]||16)/1000,
         clip:function(i){var v=V[i];return v&&v.off&&v.classList.contains('on')?v.off+v.currentTime:0},
         front:function(i){var v=V[i];if(v){v.held=1;v.pause()}},
@@ -536,7 +538,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
   function word(a){return [].slice.call(a.querySelectorAll('.w3')).filter(function(x){return x.offsetParent})[0]}
   function soon(e){var a=e.target.closest&&e.target.closest('a');if(!a||seen[a.href]||(navigator.connection||{}).saveData)return;seen[a.href]=1;if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}
     var x=word(a),b=x&&x.querySelector('b');if(b&&b.dataset.f)new Image().src='/words/'+b.dataset.f.split(' ')[0]+(devicePixelRatio>1.5?'-l':'-s')+'.webp';
-    if(!seen.js){seen.js=1;var j=document.createElement('link');j.rel='prefetch';j.as='script';j.href='/words/title.js?v=9';document.head.appendChild(j)}}
+    if(!seen.js){seen.js=1;var j=document.createElement('link');j.rel='prefetch';j.as='script';j.href='/words/title.js?v=10';document.head.appendChild(j)}}
   L.addEventListener('pointerover',soon,{passive:true});L.addEventListener('touchstart',soon,{passive:true});
   /* what is on the screen now: the film, the live 3D, or the picture */
   function take(){
