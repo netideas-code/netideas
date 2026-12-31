@@ -28,6 +28,7 @@
 <script src="/s.js" defer></script>
 <!--/seo-->
 <script>try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>/* the opening plays when somebody arrives or reloads; coming back from another page of the site, the page is simply there */try{var nv=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('ni-in')&&nv&&nv.type!=='reload')document.documentElement.classList.remove('intro');sessionStorage.setItem('ni-in','1')}catch(e){}</script>
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/f/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/f/interx.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/f/news.woff2" as="font" type="font/woff2" crossorigin>
@@ -329,7 +330,7 @@ main .fa .pill .ar,.way.run .pill.solid .ar,.way.plan .pill.solid .ar,.mini .pil
 <script>/* iPhone in low power mode refuses to start films: the same film is then drawn on a canvas (low.js), asked for only in that case */
 function NIlow(v,e,no){var n=navigator;function q(){no&&no()}if(!e||e.name!=='NotAllowedError'||!window.VideoDecoder||!(/iP(hone|ad|od)/.test(n.userAgent)||n.platform==='MacIntel'&&n.maxTouchPoints>1)){q();return}
 if(v.nilow)return;v.nilow=1;if(window.NILow){NILow(v,no);return}var s=document.createElement('script');s.src='/low.js?v=1';s.onload=function(){NILow(v,no)};s.onerror=q;document.head.appendChild(s)}
-setTimeout(function(){var r=document.documentElement;if(r.classList.contains('intro')){r.classList.remove('intro');r.classList.add('ready');r.classList.add('settled')}},10000);(function(v){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.muted=true;v.src=matchMedia('(max-width:760px)').matches?'ideas-720.mp4':'ideas-1440.mp4';v.load()}catch(e){}})(document.getElementById('ifilm'))</script>
+setTimeout(function(){var r=document.documentElement;if(r.classList.contains('intro')){r.classList.remove('intro');r.classList.add('ready');r.classList.add('settled')}},10000);(function(v){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.documentElement.classList.contains('intro'))return;v.muted=true;v.src=matchMedia('(max-width:760px)').matches?'ideas-720.mp4':'ideas-1440.mp4';v.load()}catch(e){}})(document.getElementById('ifilm'))</script>
 
 <div class="topline mono" lang="en"><span><b>_</b> Creative strategy / Technical execution</span><span class="tl-r">Istanbul — Global</span></div>
 <nav class="dock" aria-label="Menu">
@@ -374,7 +375,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
     setInterval(function(){document.querySelectorAll('.set').forEach(function(set){var w=set.children,k=0;for(var j=0;j<w.length;j++)if(w[j].classList.contains('on'))k=j;for(var j=0;j<w.length;j++)w[j].classList.remove('out');w[k].classList.remove('on');w[k].classList.add('out');w[(k+1)%w.length].classList.add('on')})},1900);
   }
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!logo.animate){done();return}
+  if(reduce||!logo.animate||!root.classList.contains('intro')){done();return}
 
   /* "ideas" flows from one real material into the next: a short pre-rendered film (60 fps) that plays while the page loads.
      It sits exactly where the logo's own "ideas" is, under the live "net_". Its last frame is the flat logo lettering,
@@ -512,7 +513,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
   function live(){
     if(up!==1||!at)return;up=2;
     var s=document.createElement('script'),d=[],p=0,k=0;function tick(t){if(p)d.push(t-p);p=t;if(++k<14)requestAnimationFrame(tick)}requestAnimationFrame(tick);
-    s.src='/words/w3d.js?v=8';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
+    s.src='/words/w3d.js?v=9';s.async=true;s.onload=function(){d.sort(function(a,b){return a-b});
       W3D.start({base:'/words/',vars:{fire:1},ready:true,lazy:true,event:at,beat:(d[d.length>>1]||16)/1000,
         clip:function(i){var v=V[i];return v&&v.off&&v.classList.contains('on')?v.off+v.currentTime:0},
         front:function(i){var v=V[i];if(v){v.held=1;v.pause()}},
@@ -538,7 +539,7 @@ setTimeout(function(){var r=document.documentElement;if(r.classList.contains('in
   function word(a){return [].slice.call(a.querySelectorAll('.w3')).filter(function(x){return x.offsetParent})[0]}
   function soon(e){var a=e.target.closest&&e.target.closest('a');if(!a||seen[a.href]||(navigator.connection||{}).saveData)return;seen[a.href]=1;if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){var l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)}
     var x=word(a),b=x&&x.querySelector('b');if(b&&b.dataset.f)new Image().src='/words/'+b.dataset.f.split(' ')[0]+(devicePixelRatio>1.5?'-l':'-s')+'.webp';
-    if(!seen.js){seen.js=1;var j=document.createElement('link');j.rel='prefetch';j.as='script';j.href='/words/title.js?v=10';document.head.appendChild(j)}}
+    if(!seen.js){seen.js=1;var j=document.createElement('link');j.rel='prefetch';j.as='script';j.href='/words/title.js?v=11';document.head.appendChild(j)}}
   L.addEventListener('pointerover',soon,{passive:true});L.addEventListener('touchstart',soon,{passive:true});
   /* what is on the screen now: the film, the live 3D, or the picture */
   function take(){
